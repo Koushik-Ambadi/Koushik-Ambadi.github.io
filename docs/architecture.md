@@ -1,6 +1,6 @@
 # Architecture
 
-Status: planned; no implementation exists.
+Status: static rendering and placeholder projection implemented locally; approved KB projection and release layers remain deferred.
 
 ## Authority flow
 
@@ -25,14 +25,20 @@ reviewed static artifact -> public host
 
 The KB owns whether a statement is supported. This repository owns whether an approved statement belongs on the website, how it is organized and rendered, and whether a release passes endpoint checks.
 
-## Planned components
+## Implemented components
 
-1. Projection intake validates schema, KB revision, claim IDs, approval, visibility, limitations and freshness.
-2. Content preparation maps accepted records into page-level content without strengthening claims.
-3. Astro renders static HTML, metadata, sitemap and structured identity data.
-4. Validation checks evidence references, prohibited data, required fields, links, accessibility, performance and build reproducibility.
-5. Human review approves the public diff.
-6. CI deploys the approved main revision and records release/rollback identity.
+1. `schemas/projection.schema.json` defines the versioned boundary; `src/data/projection.json` is explicitly `placeholder_preview`, has no claim IDs and denies public approval.
+2. `src/data/site.ts` and Astro content collections hold replaceable identity, project and note placeholders without importing private KB text.
+3. Astro 7 statically renders the Home, About, Work, Notes, Contact and 404 route families into eleven HTML files.
+4. The build validator checks route presence, preview/noindex guards, projection invariants, document structure and local-path leakage. Playwright and axe verify semantic rendering, navigation, theme persistence, accessibility and viewport overflow on desktop and mobile Chrome.
+5. Static CSS provides the responsive editorial presentation; the only client script initializes and persists the color theme.
+
+## Deferred release components
+
+- approved projection intake with real claim IDs, provenance and public approval;
+- canonical production URL, sitemap and structured identity data;
+- external-link and production metadata validation;
+- CI, hosting, domain/DNS, analytics, human publication review and rollback automation.
 
 ## Refresh model
 

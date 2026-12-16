@@ -10,18 +10,22 @@
 
 ## Gate 1 — Projection contract
 
-- [ ] Select the first-release audience and smallest page set.
+- [x] Select the preview audience and bounded page set.
 - [ ] Identify explicitly approved public claims/projects.
-- [ ] Define and validate a versioned projection-manifest schema.
+- [x] Define and validate a versioned projection-manifest schema.
 - [ ] Define the website material-change/significance threshold.
-- [ ] Add prohibited-field and claim-strength validation fixtures.
+- [x] Add preview guards for approval state, claim IDs, limitations, local paths and search indexing.
+- [ ] Add approved-content fixtures for provenance and claim-strength preservation when real claims are selected.
 
 ## Gate 2 — Static foundation
 
-- [ ] Revalidate Astro, GitHub Pages, Actions and domain/DNS assumptions.
-- [ ] Scaffold the smallest static site after Gate 1 passes.
-- [ ] Implement layouts, routing, metadata, sitemap and structured identity data.
-- [ ] Add accessibility, link, content-contract and build tests.
+- [x] Revalidate and pin a supported Astro/runtime combination for local development.
+- [x] Scaffold the smallest static preview after establishing the placeholder contract.
+- [x] Implement layouts, routing and private-preview metadata.
+- [x] Add accessibility, content-contract, build and responsive-browser tests.
+- [x] Measure the production build locally for rendering, asset size and Lighthouse quality.
+- [ ] Add sitemap, canonical URL, structured identity data and external-link validation after the host and approved identity are known.
+- [ ] Revalidate GitHub Pages, Actions and domain/DNS assumptions when hosting begins.
 
 ## Gate 3 — Review and deployment
 
