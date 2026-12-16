@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "kbRevision": "192b130",
+  "generatedDate": "2026-12-17",
+  "publicationState": "placeholder_preview",
+  "publicApproval": false,
+  "entries": [
+    {
+      "id": "profile-placeholder",
+      "contentType": "profile",
+      "claimIds": [],
+      "approval": "placeholder_only",
+      "freshness": "Replace after owner interview and approved KB projection",
+      "limitations": "No professional identity detail is approved for publication in this preview."
+    },
+    {
+      "id": "work-placeholder-set",
+      "contentType": "project",
+      "claimIds": [],
+      "approval": "placeholder_only",
+      "freshness": "Replace after representative-project selection",
+      "limitations": "Project titles, roles, technologies, dates, and outcomes are placeholders."
+    },
+    {
+      "id": "contact-placeholder",
+      "contentType": "contact",
+      "claimIds": [],
+      "approval": "placeholder_only",
+      "freshness": "Replace after owner approval",
+      "limitations": "No contact or social destination is active."
+    }
+  ]
+}

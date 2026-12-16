@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="About" description="Professional background, engineering approach, principles, and current direction.">
+  <section class="page-hero section-pad">
+    <p class="kicker">About / working philosophy</p>
+    <h1>What I build matters.<br /><span class="highlight">How I arrive there</span> matters too.</h1>
+    <div class="page-hero-grid">
+      <p class="lede">{site.bio}</p>
+      <div class="fact-card">
+        <span>Based</span><strong>{site.location}</strong>
+        <span>Role</span><strong>{site.role}</strong>
+        <span>Status</span><strong>{site.availability}</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad ruled-section">
+    <SectionHeading eyebrow="Career path" title="Add the sequence, not just the titles." text="Use this timeline for roles, transitions, responsibilities, and the evidence that changed your direction." index="01" />
+    <div class="timeline">
+      {[1, 2, 3].map(() => (
+        <article class="timeline-item">
+          <div><span>[YYYY — YYYY]</span><strong>[Company / context]</strong></div>
+          <div><h3>[Role or chapter title]</h3><p>[What you were responsible for, what you learned, and which capability became durable.]</p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad ruled-section">
+    <SectionHeading eyebrow="Principles" title="A working system for engineering decisions." text="Replace these with principles evidenced across your projects and note where each one has limits." index="02" />
+    <div class="principles-grid">
+      {site.principles.map((principle) => (
+        <article class="principle-card"><span>{principle.number}</span><h3>{principle.title}</h3><p>{principle.text}</p></article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad question-band">
+    <p class="kicker">What I am chasing</p>
+    <h2>[Describe the problems, scale, role, and kind of impact you want to pursue next.]</h2>
+    <a class="button button-primary" href="/contact">Continue the conversation <span aria-hidden="true">↗</span></a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Notes" description="Engineering decisions, experiments, concepts, handoffs, and open questions.">
+  <section class="page-hero section-pad compact-hero">
+    <p class="kicker">Notes / working knowledge</p>
+    <h1>Useful thinking,<br /><span class="highlight">including the unfinished parts.</span></h1>
+    <p class="lede">Decision notes, experiment logs, concept explanations, and handoffs—each with evidence, limitations, and a next question.</p>
+  </section>
+  <section class="section-pad notes-index">
+    {notes.map((note, index) => (
+      <a class="note-card" href={`/notes/${note.id}`}>
+        <span class="note-number">{String(index + 1).padStart(2, '0')}</span>
+        <div><p class="kicker">{note.data.kind}</p><h2>{note.data.title}</h2><p>{note.data.description}</p></div>
+        <div class="note-card-meta"><span>{note.data.dateLabel}</span><span>{note.data.readTime}</span><span aria-hidden="true">↗</span></div>
+      </a>
+    ))}
+  </section>
+</BaseLayout>

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-website.local/schemas/projection.schema.json",
+  "title": "Personal website approved projection manifest",
+  "type": "object",
+  "required": ["schemaVersion", "kbRevision", "generatedDate", "publicationState", "publicApproval", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "kbRevision": { "type": "string", "minLength": 7 },
+    "generatedDate": { "type": "string", "format": "date" },
+    "publicationState": { "enum": ["placeholder_preview", "review_required", "approved_public"] },
+    "publicApproval": { "type": "boolean" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "contentType", "claimIds", "approval", "freshness", "limitations"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "contentType": { "enum": ["profile", "project", "note", "experience", "contact"] },
+          "claimIds": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "approval": { "enum": ["placeholder_only", "review_required", "approved_public"] },
+          "freshness": { "type": "string", "minLength": 1 },
+          "limitations": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

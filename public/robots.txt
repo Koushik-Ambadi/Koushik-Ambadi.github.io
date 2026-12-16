@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# Private preview: replace only after publication approval and SEO gate.

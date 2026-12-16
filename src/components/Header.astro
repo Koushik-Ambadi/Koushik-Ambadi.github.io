@@ -1,0 +1,50 @@
+---
+import { navigation } from '../data/navigation';
+import { site } from '../data/site';
+
+const pathname = Astro.url.pathname;
+const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<header class="site-header" data-header>
+  <a class="brand" href="/">
+    <span class="brand-mark" aria-hidden="true">P/</span>
+    <span class="brand-name">{site.shortName}</span>
+  </a>
+
+  <nav aria-label="Primary navigation">
+    <ul class="nav-list">
+      {navigation.map((item) => (
+        <li>
+          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+    <span aria-hidden="true" data-theme-icon>◐</span>
+    <span class="theme-label">Theme</span>
+  </button>
+</header>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const toggle = document.querySelector('[data-theme-toggle]');
+    const storageKey = 'personal-site-theme';
+    const saved = localStorage.getItem(storageKey);
+    const preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const initial = saved || preferred;
+    root.dataset.theme = initial;
+
+    toggle?.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      localStorage.setItem(storageKey, next);
+      toggle.setAttribute('aria-label', `Switch to ${next === 'dark' ? 'light' : 'dark'} theme`);
+    });
+  })();
+</script>

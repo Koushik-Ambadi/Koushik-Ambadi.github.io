@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="Contact" description="Professional contact details and conversation prompts.">
+  <section class="contact-hero section-pad">
+    <p class="kicker">Contact / start with context</p>
+    <h1>Bring the difficult<br /><span class="highlight">part of the problem.</span></h1>
+    <div class="contact-grid">
+      <div>
+        <p class="lede">[Describe the kinds of roles, collaborations, technical conversations, or project problems you welcome.]</p>
+        <a class="button button-primary disabled-link" href="#" aria-disabled="true">{site.email}</a>
+      </div>
+      <div class="contact-prompts">
+        <p class="kicker">Useful context to include</p>
+        <ol>
+          <li><span>01</span>The problem or workflow that is currently difficult.</li>
+          <li><span>02</span>The constraint that makes the obvious solution insufficient.</li>
+          <li><span>03</span>The evidence, system, or decision you want to improve.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="social-grid">
+      {site.socials.map((social) => (
+        <a href={social.href} aria-disabled={social.href === '#' ? 'true' : undefined}>
+          <span>{social.label}</span><strong>{social.value}</strong><span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

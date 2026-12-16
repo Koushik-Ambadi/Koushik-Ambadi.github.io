@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Work" description="Selected systems, projects, experiments, decisions, and evidence boundaries.">
+  <section class="page-hero section-pad compact-hero">
+    <p class="kicker">Work / project evidence</p>
+    <h1>Selected work,<br /><span class="highlight">shown in context.</span></h1>
+    <p class="lede">Projects are organized around the problem, constraints, engineering choices, verification, outcomes, and remaining limits—not a flat list of technologies.</p>
+  </section>
+  <section class="section-pad work-index">
+    <div class="filter-row" aria-label="Project index status">
+      <span>Showing {projects.length} placeholder records</span>
+      <span>Replace from approved KB projection</span>
+    </div>
+    <div class="project-grid">
+      {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+    </div>
+  </section>
+</BaseLayout>

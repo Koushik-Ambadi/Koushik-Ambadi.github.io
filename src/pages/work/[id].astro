@@ -1,0 +1,46 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusPill from '../../components/StatusPill.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+interface Props { project: CollectionEntry<'projects'>; }
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary} pageClass="detail-page">
+  <article>
+    <header class="detail-hero section-pad">
+      <div class="detail-meta">
+        <span>{project.data.eyebrow}</span>
+        <StatusPill label={project.data.status} tone="lime" />
+      </div>
+      <h1>{project.data.title}</h1>
+      <p class="lede">{project.data.summary}</p>
+      <div class="detail-facts">
+        <div><span>Responsibility</span><strong>{project.data.role}</strong></div>
+        <div><span>Period</span><strong>{project.data.period}</strong></div>
+        <div><span>Evidence</span><strong>{project.data.evidence.sourceLabel}</strong></div>
+      </div>
+    </header>
+
+    <div class="detail-layout section-pad">
+      <aside class="detail-aside">
+        <p class="kicker">Evidence boundary</p>
+        <p>{project.data.evidence.limitations}</p>
+        <ul class="tag-list">{project.data.tags.map((tag) => <li>{tag}</li>)}</ul>
+      </aside>
+      <div class="prose"><Content /></div>
+    </div>
+
+    <section class="section-pad open-questions">
+      <p class="kicker">Questions to answer with evidence</p>
+      <ol>{project.data.questions.map((question) => <li>{question}</li>)}</ol>
+    </section>
+  </article>
+</BaseLayout>

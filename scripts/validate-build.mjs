@@ -1,0 +1,74 @@
+import { readFile, stat } from 'node:fs/promises';
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
+
+const dist = new URL('../dist/', import.meta.url);
+const expectedRoutes = [
+  'index.html',
+  'about.html',
+  'work.html',
+  'notes.html',
+  'contact.html',
+  '404.html',
+  'work/featured-system.html',
+  'work/workflow-automation.html',
+  'work/research-experiment.html',
+  'notes/decision-note.html',
+  'notes/experiment-log.html'
+];
+
+const failures = [];
+const htmlByRoute = new Map();
+
+for (const route of expectedRoutes) {
+  const url = new URL(route, dist);
+  try {
+    const info = await stat(url);
+    if (info.size < 500) failures.push(`${route}: unexpectedly small output (${info.size} bytes)`);
+    htmlByRoute.set(route, await readFile(url, 'utf8'));
+  } catch {
+    failures.push(`${route}: missing build output`);
+  }
+}
+
+for (const [route, html] of htmlByRoute) {
+  const h1Count = (html.match(/<h1(?:\s|>)/g) || []).length;
+  if (h1Count !== 1) failures.push(`${route}: expected exactly one h1, found ${h1Count}`);
+  if (!html.includes('<html lang="en"')) failures.push(`${route}: missing document language`);
+  if (!html.includes('name="viewport"')) failures.push(`${route}: missing viewport metadata`);
+  if (!html.includes('noindex, nofollow, noarchive')) failures.push(`${route}: preview robots guard missing`);
+  if (!html.includes('class="skip-link"')) failures.push(`${route}: skip link missing`);
+  if (/([A-Z]:\\|file:\/\/)/.test(html)) failures.push(`${route}: contains a private machine path`);
+}
+
+const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8');
+if (!/Disallow:\s*\//.test(robots)) failures.push('robots.txt: private-preview deny rule missing');
+
+const projection = JSON.parse(await readFile(new URL('../src/data/projection.json', import.meta.url), 'utf8'));
+const projectionSchema = JSON.parse(await readFile(new URL('../schemas/projection.schema.json', import.meta.url), 'utf8'));
+const ajv = new Ajv2020({ allErrors: true, strict: true });
+addFormats(ajv);
+const validateProjection = ajv.compile(projectionSchema);
+
+if (!validateProjection(projection)) {
+  for (const error of validateProjection.errors ?? []) {
+    failures.push(`projection schema ${error.instancePath || '/'}: ${error.message}`);
+  }
+}
+
+if (projection.schemaVersion !== 1) failures.push('projection: unsupported schema version');
+if (projection.publicationState === 'placeholder_preview' && projection.publicApproval !== false) {
+  failures.push('projection: placeholder preview cannot be publicly approved');
+}
+for (const entry of projection.entries ?? []) {
+  if (entry.approval === 'placeholder_only' && entry.claimIds?.length) {
+    failures.push(`projection: placeholder entry ${entry.id} must not cite claim IDs`);
+  }
+}
+
+if (failures.length) {
+  console.error(`Build validation failed (${failures.length}):\n- ${failures.join('\n- ')}`);
+  process.exit(1);
+}
+
+console.log(`Build validation passed: ${expectedRoutes.length} routes, preview guards, projection invariants, and basic document structure.`);
