@@ -64,7 +64,9 @@ test('SEO metadata, structured data, and discovery endpoints are valid', async (
   await page.goto('/');
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Ambadi Koushik/);
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
-  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://koushik-ambadi.github.io/og-image.png');
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', 'https://koushik-ambadi.github.io/og-image.png');
 
   if (isPublicApproved) {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://koushik-ambadi.github.io/');
@@ -72,6 +74,22 @@ test('SEO metadata, structured data, and discovery endpoints are valid', async (
     const homeLd = JSON.parse(homeLdRaw ?? '{}');
     expect(homeLd['@context']).toBe('https://schema.org');
     expect(homeLd['@graph'].map((item: { '@type': string }) => item['@type'])).toEqual(expect.arrayContaining(['Person', 'WebSite']));
+  }
+
+  await page.goto('/work');
+  if (isPublicApproved) {
+    const workIndexLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}');
+    expect(workIndexLd['@graph'].map((item: { '@type': string }) => item['@type'])).toEqual(
+      expect.arrayContaining(['CollectionPage', 'BreadcrumbList'])
+    );
+  }
+
+  await page.goto('/contact');
+  if (isPublicApproved) {
+    const contactLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}');
+    expect(contactLd['@graph'].map((item: { '@type': string }) => item['@type'])).toEqual(
+      expect.arrayContaining(['Person', 'ContactPage', 'BreadcrumbList'])
+    );
   }
 
   await page.goto('/work/testrx-retriever');

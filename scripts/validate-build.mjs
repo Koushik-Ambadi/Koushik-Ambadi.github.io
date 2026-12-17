@@ -40,6 +40,9 @@ for (const route of expectedRoutes) {
 const structuredDataRoutes = new Set([
   'index.html',
   'about.html',
+  'work.html',
+  'notes.html',
+  'contact.html',
   'work/testrx-retriever.html',
   'work/review-agent.html',
   'work/modular-finance-workbench.html',
@@ -69,10 +72,10 @@ for (const [route, html] of htmlByRoute) {
   } else {
     if (!html.includes('noindex, nofollow, noarchive')) failures.push(`${route}: preview robots guard missing`);
   }
-  for (const prop of ['og:title', 'og:description', 'og:type', 'og:url', 'og:site_name']) {
+  for (const prop of ['og:title', 'og:description', 'og:type', 'og:url', 'og:image', 'og:site_name']) {
     if (!html.includes(`property="${prop}"`)) failures.push(`${route}: missing ${prop} meta tag`);
   }
-  for (const name of ['twitter:card', 'twitter:title', 'twitter:description']) {
+  for (const name of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) {
     if (!html.includes(`name="${name}"`)) failures.push(`${route}: missing ${name} meta tag`);
   }
   if (allowIndex && structuredDataRoutes.has(route)) {
@@ -99,7 +102,7 @@ for (const [route, html] of htmlByRoute) {
   if (/\b(?:5\s*lpa|9\s*lpa|verizon|9393002266)\b/i.test(html)) failures.push(`${route}: contains prohibited private profile data`);
 }
 
-for (const endpoint of ['sitemap.xml', 'rss.xml', 'llms.txt']) {
+for (const endpoint of ['sitemap.xml', 'rss.xml', 'llms.txt', 'og-image.png']) {
   const url = new URL(endpoint, dist);
   try {
     const info = await stat(url);
@@ -130,8 +133,13 @@ if (isPublicApproved) {
   }
 
   const llms = await readFile(new URL('llms.txt', dist), 'utf8').catch(() => '');
-  if (!llms.includes('# Ambadi Koushik') || !llms.includes('https://koushik-ambadi.github.io/work/testrx-retriever')) {
-    failures.push('llms.txt: missing identity header or project citation links');
+  if (
+    !llms.includes('# Ambadi Koushik') ||
+    !llms.includes('## Capabilities & Technical Stack') ||
+    !llms.includes('## Engagement & Collaboration Scope') ||
+    !llms.includes('https://koushik-ambadi.github.io/work/testrx-retriever')
+  ) {
+    failures.push('llms.txt: missing identity header, stack/engagement sections, or project citation links');
   }
 }
 
