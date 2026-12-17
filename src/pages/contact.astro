@@ -1,15 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import { site } from '../data/site';
+import { buildCanonicalUrl, buildContactPageSchema } from '../lib/seo';
+
+const pageDescription =
+  'Contact Ambadi Koushik for full-time AI/ML roles in Hyderabad/remote or freelance engineering in RAG pipelines, MCP agent workflows, and Python automation.';
+const structuredData = buildContactPageSchema(buildCanonicalUrl('/contact', Astro.site), pageDescription, Astro.site);
 ---
 
-<BaseLayout title="Contact" description="Professional contact details and conversation prompts.">
+<BaseLayout title="Contact · Hire AI/ML Engineer (Full-Time & Freelance, India)" description={pageDescription} structuredData={structuredData}>
   <section class="contact-hero section-pad">
-    <p class="kicker">Contact / start with context</p>
-    <h1>Bring the difficult<br /><span class="highlight">part of the problem.</span></h1>
+    <p class="kicker">Contact / full-time &amp; freelance collaboration</p>
+    <h1>Hire for applied AI,<br /><span class="highlight">RAG &amp; Python systems.</span></h1>
     <div class="contact-grid">
       <div>
-        <p class="lede">I am open to full-time AI/ML and Data & AI roles, freelance engineering work, and technical conversations around retrieval, automation, developer tools, evaluation, and finance-focused AI systems.</p>
+        <p class="lede">I am open to full-time AI/ML and Data &amp; AI roles (Hyderabad, India · open to relocation/remote), freelance engineering work, and technical conversations around RAG pipelines, MCP agent workflows, developer tools, evaluation, and finance-focused AI systems.</p>
         <a class="button button-primary" href={`mailto:${site.email}`} data-track="outbound-email" data-track-label="contact-primary-email">{site.email}</a>
       </div>
       <div class="contact-prompts">
@@ -33,6 +39,27 @@ import { site } from '../data/site';
           <span>{social.label}</span><strong>{social.value}</strong><span aria-hidden="true">↗</span>
         </a>
       ))}
+    </div>
+  </section>
+
+  <section class="section-pad ruled-section">
+    <SectionHeading
+      eyebrow="Collaboration scope"
+      title="How I work across full-time and freelance engagements."
+      text="Every engagement is grounded in inspectable evidence, deterministic validation, and clear operational boundaries."
+      index="01"
+    />
+    <div class="principles-grid">
+      {site.collaborationScope.map((scope) => (
+        <article class="principle-card">
+          <span>{scope.number}</span>
+          <h3>{scope.title}</h3>
+          <p>{scope.text}</p>
+        </article>
+      ))}
+    </div>
+    <div class="section-action">
+      <a class="text-link" href="/work">Inspect relevant case studies <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

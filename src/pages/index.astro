@@ -11,7 +11,8 @@ const projects = (await getCollection('projects'))
   .sort((a, b) => a.data.order - b.data.order);
 
 const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.data.order);
-const pageDescription = 'Evidence-backed AI/ML engineering work, systems architecture decisions, experiments, and professional direction by Ambadi Koushik.';
+const pageDescription =
+  'AI/ML Engineer in Hyderabad, India (open to full-time & freelance). Building evidence-backed RAG evaluation, MCP agent workflows, libclang static analysis, and Python data systems.';
 const structuredData = buildPersonAndWebSiteSchema(buildCanonicalUrl('/', Astro.site), pageDescription);
 ---
 
@@ -25,9 +26,9 @@ const structuredData = buildPersonAndWebSiteSchema(buildCanonicalUrl('/', Astro.
 
     <div class="hero-grid">
       <div class="hero-title-wrap">
-        <p class="kicker">AI/ML engineer · Data · Automation</p>
+        <p class="kicker">AI/ML Engineer · Hyderabad, India · RAG, MCP &amp; Python</p>
         <h1>
-          I build AI<br />
+          I build applied AI<br />
           <span class="highlight">systems</span> for<br />
           evidence-backed<br />
           decisions.

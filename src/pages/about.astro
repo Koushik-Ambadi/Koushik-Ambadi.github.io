@@ -4,14 +4,15 @@ import SectionHeading from '../components/SectionHeading.astro';
 import { site } from '../data/site';
 import { buildCanonicalUrl, buildPersonAndWebSiteSchema } from '../lib/seo';
 
-const pageDescription = 'Professional background, engineering approach, principles, and current direction.';
+const pageDescription =
+  'Career background of Ambadi Koushik, AI/ML Engineer in Hyderabad (Incedo, Navtech Electronics). Experience across RAG evaluation, MCP servers, libclang static analysis, PySpark, BigQuery, and Python.';
 const structuredData = buildPersonAndWebSiteSchema(buildCanonicalUrl('/about', Astro.site), pageDescription);
 ---
 
-<BaseLayout title="About" description={pageDescription} structuredData={structuredData}>
+<BaseLayout title="About · AI/ML Engineer in Hyderabad" description={pageDescription} structuredData={structuredData}>
   <section class="page-hero section-pad">
-    <p class="kicker">About / career and working philosophy</p>
-    <h1>Applied AI,<br /><span class="highlight">grounded in systems.</span></h1>
+    <p class="kicker">About / AI/ML Engineer in Hyderabad, India</p>
+    <h1>Applied AI &amp; ML Engineer,<br /><span class="highlight">grounded in systems.</span></h1>
     <div class="page-hero-grid">
       <p class="lede">{site.bio}</p>
       <div class="fact-card">
@@ -41,6 +42,9 @@ const structuredData = buildPersonAndWebSiteSchema(buildCanonicalUrl('/about', A
         <article class="principle-card"><span>{cap.number}</span><h3>{cap.title}</h3><p>{cap.text}</p></article>
       ))}
     </div>
+    <ul class="tag-list" aria-label="Core technical stack">
+      {site.technicalStack.map((tech) => <li>{tech}</li>)}
+    </ul>
   </section>
 
   <section class="section-pad ruled-section">

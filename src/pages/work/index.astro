@@ -2,15 +2,30 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import { buildCanonicalUrl, buildCollectionPageSchema } from '../../lib/seo';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const pageDescription =
+  'Evidence-bounded case studies in RAG reranking & evaluation, two-phase prepare/commit MCP servers, libclang + CMake static analysis, Python portfolio analytics (XIRR), and schema-validated python-pptx automation.';
+const canonicalUrl = buildCanonicalUrl('/work', Astro.site);
+const structuredData = buildCollectionPageSchema(
+  'work',
+  canonicalUrl,
+  pageDescription,
+  projects.map((project) => ({
+    title: project.data.title,
+    url: buildCanonicalUrl(`/work/${project.id}`, Astro.site),
+    description: project.data.summary
+  })),
+  Astro.site
+);
 ---
 
-<BaseLayout title="Work" description="Selected systems, projects, experiments, decisions, and evidence boundaries.">
+<BaseLayout title="Work · AI/ML, RAG, MCP & Python Case Studies" description={pageDescription} structuredData={structuredData}>
   <section class="page-hero section-pad compact-hero">
-    <p class="kicker">Work / project evidence</p>
-    <h1>Selected work,<br /><span class="highlight">shown in context.</span></h1>
-    <p class="lede">Projects are organized around the problem, constraints, engineering choices, verification, outcomes, and remaining limits—not a flat list of technologies.</p>
+    <p class="kicker">Work / AI/ML, RAG, MCP &amp; Python case studies</p>
+    <h1>Selected work:<br /><span class="highlight">AI/ML, RAG &amp; MCP systems.</span></h1>
+    <p class="lede">Case studies in retrieval evaluation, bounded MCP agent workflows, libclang static analysis, Python portfolio analytics, and schema-validated slide automation—each with explicit constraints and limits.</p>
   </section>
   <section class="section-pad work-index">
     <div class="filter-row" aria-label="Project index status">
@@ -19,6 +34,9 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     </div>
     <div class="project-grid">
       {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+    </div>
+    <div class="section-action">
+      <a class="text-link" href="/notes">Read evaluation &amp; architecture notes <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

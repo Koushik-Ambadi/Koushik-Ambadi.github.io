@@ -1,15 +1,30 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildCanonicalUrl, buildCollectionPageSchema } from '../../lib/seo';
 
 const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.data.order);
+const pageDescription =
+  'Technical notes on RAG reranker K10 vs K20 Recall@5 trade-offs, evidence boundaries in AI systems, and multi-agent system architecture lessons.';
+const canonicalUrl = buildCanonicalUrl('/notes', Astro.site);
+const structuredData = buildCollectionPageSchema(
+  'notes',
+  canonicalUrl,
+  pageDescription,
+  notes.map((note) => ({
+    title: note.data.title,
+    url: buildCanonicalUrl(`/notes/${note.id}`, Astro.site),
+    description: note.data.description
+  })),
+  Astro.site
+);
 ---
 
-<BaseLayout title="Notes" description="Engineering decisions, experiments, concepts, handoffs, and open questions.">
+<BaseLayout title="Engineering Notes · RAG Recall@5, MCP & Evaluation" description={pageDescription} structuredData={structuredData}>
   <section class="page-hero section-pad compact-hero">
-    <p class="kicker">Notes / working knowledge</p>
-    <h1>Useful thinking,<br /><span class="highlight">including the unfinished parts.</span></h1>
-    <p class="lede">Decision notes, experiment logs, concept explanations, and handoffs—each with evidence, limitations, and a next question.</p>
+    <p class="kicker">Notes / RAG evaluation, MCP &amp; system design</p>
+    <h1>Engineering notes:<br /><span class="highlight">RAG, evaluation &amp; boundaries.</span></h1>
+    <p class="lede">Decision notes, retrieval experiment logs (K10 vs K20 Recall@5), concept explanations, and multi-agent handoffs—each with evidence, limitations, and a next question.</p>
   </section>
   <section class="section-pad notes-index">
     {notes.map((note, index) => (
@@ -19,5 +34,8 @@ const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.dat
         <div class="note-card-meta"><span>{note.data.dateLabel}</span><span>{note.data.readTime}</span><span aria-hidden="true">↗</span></div>
       </a>
     ))}
+    <div class="section-action">
+      <a class="text-link" href="/work">Explore related project case studies <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 </BaseLayout>
