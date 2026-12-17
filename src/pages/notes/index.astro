@@ -1,11 +1,24 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FilterBar from '../../components/FilterBar.astro';
 import { buildCanonicalUrl, buildCollectionPageSchema } from '../../lib/seo';
 
 const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.data.order);
+const kinds = Array.from(new Set(notes.map((note) => note.data.kind)));
+
+const tagCounts = new Map<string, number>();
+for (const note of notes) {
+  for (const tag of note.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const tags = Array.from(tagCounts.entries())
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .map(([tag]) => tag);
+
 const pageDescription =
-  'Technical notes on RAG reranker K10 vs K20 Recall@5 trade-offs, evidence boundaries in AI systems, and multi-agent system architecture lessons.';
+  'Technical notes on RAG reranker K10 vs K20 Recall@5 trade-offs, LLM -100 loss-masking debugging, synthetic fixture defect catching, authority boundaries in AI systems, and multi-agent lessons.';
 const canonicalUrl = buildCanonicalUrl('/notes', Astro.site);
 const structuredData = buildCollectionPageSchema(
   'notes',
@@ -22,18 +35,54 @@ const structuredData = buildCollectionPageSchema(
 
 <BaseLayout title="Engineering Notes · RAG Recall@5, MCP & Evaluation" description={pageDescription} structuredData={structuredData}>
   <section class="page-hero section-pad compact-hero">
-    <p class="kicker">Notes / RAG evaluation, MCP &amp; system design</p>
+    <p class="kicker">Notes / RAG evaluation, debugging &amp; system design</p>
     <h1>Engineering notes:<br /><span class="highlight">RAG, evaluation &amp; boundaries.</span></h1>
-    <p class="lede">Decision notes, retrieval experiment logs (K10 vs K20 Recall@5), concept explanations, and multi-agent handoffs—each with evidence, limitations, and a next question.</p>
+    <p class="lede">Decision notes, retrieval experiment logs (K10 vs K20 Recall@5), fine-tuning loss-masking diagnostics, synthetic defect fixtures, and multi-agent handoffs—each with evidence, limitations, and a next question.</p>
   </section>
-  <section class="section-pad notes-index">
-    {notes.map((note, index) => (
-      <a class="note-card" href={`/notes/${note.id}`}>
-        <span class="note-number">{String(index + 1).padStart(2, '0')}</span>
-        <div><p class="kicker">{note.data.kind}</p><h2>{note.data.title}</h2><p>{note.data.description}</p></div>
-        <div class="note-card-meta"><span>{note.data.dateLabel}</span><span>{note.data.readTime}</span><span aria-hidden="true">↗</span></div>
-      </a>
-    ))}
+  <section class="section-pad notes-index" data-filter-root data-filter-primary="kind">
+    <FilterBar
+      itemLabel="engineering notes"
+      totalCount={notes.length}
+      primaryLabel="Kind"
+      primaryAttr="kind"
+      primaryValues={kinds}
+      tags={tags}
+      searchId="notes-filter-search"
+      searchPlaceholder="Filter by topic, method, or tag..."
+      staticSubtitle="Decision notes, experiment logs &amp; handoffs"
+    />
+    <div class="notes-cards">
+      {notes.map((note, index) => {
+        const searchCorpus = [note.data.title, note.data.description, note.data.kind, ...note.data.tags]
+          .join(' ')
+          .toLowerCase();
+        return (
+          <a
+            class="note-card"
+            href={`/notes/${note.id}`}
+            data-filter-item
+            data-kind={note.data.kind}
+            data-tags={note.data.tags.join('|')}
+            data-search={searchCorpus}
+          >
+            <span class="note-number">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <p class="kicker">{note.data.kind}</p>
+              <h2>{note.data.title}</h2>
+              <p>{note.data.description}</p>
+              <ul class="tag-list" aria-label="Note tags">
+                {note.data.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            </div>
+            <div class="note-card-meta"><span>{note.data.dateLabel}</span><span>{note.data.readTime}</span><span aria-hidden="true">↗</span></div>
+          </a>
+        );
+      })}
+    </div>
+    <p class="filter-empty" hidden data-filter-empty>
+      No matching engineering notes found.
+      <button type="button" class="filter-reset-inline" data-filter-reset>Reset filters</button>
+    </p>
     <div class="section-action">
       <a class="text-link" href="/work">Explore related project case studies <span aria-hidden="true">→</span></a>
     </div>

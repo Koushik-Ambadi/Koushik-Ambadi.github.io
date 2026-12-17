@@ -39,6 +39,8 @@ jobs:
       - run: npm ci
       - uses: actions/configure-pages@v5
       - run: npm test
+        env:
+          PUBLIC_ANALYTICS_GOATCOUNTER_ENDPOINT: ${{ vars.PUBLIC_ANALYTICS_GOATCOUNTER_ENDPOINT }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist

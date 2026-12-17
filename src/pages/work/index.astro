@@ -2,11 +2,24 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import FilterBar from '../../components/FilterBar.astro';
 import { buildCanonicalUrl, buildCollectionPageSchema } from '../../lib/seo';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const statuses = Array.from(new Set(projects.map((project) => project.data.status)));
+
+const tagCounts = new Map<string, number>();
+for (const project of projects) {
+  for (const tag of project.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const tags = Array.from(tagCounts.entries())
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .map(([tag]) => tag);
+
 const pageDescription =
-  'Evidence-bounded case studies in RAG reranking & evaluation, two-phase prepare/commit MCP servers, libclang + CMake static analysis, Python portfolio analytics (XIRR), and schema-validated python-pptx automation.';
+  'Evidence-bounded case studies in RAG reranking & release integrity, LLM benchmarking telemetry, two-phase prepare/commit MCP servers, libclang static analysis, Python portfolio analytics (XIRR), and schema-validated python-pptx automation.';
 const canonicalUrl = buildCanonicalUrl('/work', Astro.site);
 const structuredData = buildCollectionPageSchema(
   'work',
@@ -25,16 +38,27 @@ const structuredData = buildCollectionPageSchema(
   <section class="page-hero section-pad compact-hero">
     <p class="kicker">Work / AI/ML, RAG, MCP &amp; Python case studies</p>
     <h1>Selected work:<br /><span class="highlight">AI/ML, RAG &amp; MCP systems.</span></h1>
-    <p class="lede">Case studies in retrieval evaluation, bounded MCP agent workflows, libclang static analysis, Python portfolio analytics, and schema-validated slide automation—each with explicit constraints and limits.</p>
+    <p class="lede">Case studies in retrieval evaluation, release-locked serving, LLM benchmarking telemetry, bounded MCP agent workflows, libclang static analysis, Python portfolio analytics, and schema-validated automation—each with explicit constraints and limits.</p>
   </section>
-  <section class="section-pad work-index">
-    <div class="filter-row" aria-label="Project index status">
-      <span>Showing {projects.length} evidence-bounded case studies</span>
-      <span>Public work + generalized private systems</span>
-    </div>
+  <section class="section-pad work-index" data-filter-root data-filter-primary="status">
+    <FilterBar
+      itemLabel="case studies"
+      totalCount={projects.length}
+      primaryLabel="Status"
+      primaryAttr="status"
+      primaryValues={statuses}
+      tags={tags}
+      searchId="work-filter-search"
+      searchPlaceholder="Filter by title, stack, or domain..."
+      staticSubtitle="Public work + generalized private systems"
+    />
     <div class="project-grid">
-      {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+      {projects.map((project, index) => <ProjectCard project={project} index={index} headingLevel="h2" />)}
     </div>
+    <p class="filter-empty" hidden data-filter-empty>
+      No matching case studies found.
+      <button type="button" class="filter-reset-inline" data-filter-reset>Reset filters</button>
+    </p>
     <div class="section-action">
       <a class="text-link" href="/notes">Read evaluation &amp; architecture notes <span aria-hidden="true">→</span></a>
     </div>

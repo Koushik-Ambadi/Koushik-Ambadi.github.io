@@ -1,0 +1,107 @@
+---
+interface Props {
+  itemLabel: string;
+  totalCount: number;
+  primaryLabel: string;
+  primaryAttr: 'status' | 'kind';
+  primaryValues: string[];
+  tags: string[];
+  searchId: string;
+  searchPlaceholder: string;
+  staticSubtitle: string;
+}
+
+const {
+  itemLabel,
+  totalCount,
+  primaryLabel,
+  primaryAttr,
+  primaryValues,
+  tags,
+  searchId,
+  searchPlaceholder,
+  staticSubtitle
+} = Astro.props;
+---
+
+<div class="filter-bar" data-filter-bar>
+  <div class="filter-row" aria-label={`${primaryLabel} index summary`}>
+    <span data-filter-count aria-live="polite" data-total={totalCount} data-item-label={itemLabel}>
+      Showing {totalCount} evidence-bounded {itemLabel}
+    </span>
+    <span>{staticSubtitle}</span>
+  </div>
+
+  <div class="filter-controls" role="region" aria-label={`Filter ${itemLabel}`}>
+    <div class="filter-top-row">
+      <div class="filter-search-wrap">
+        <label class="filter-label" for={searchId}>Search</label>
+        <input
+          id={searchId}
+          class="filter-search"
+          type="search"
+          placeholder={searchPlaceholder}
+          autocomplete="off"
+          data-filter-search
+        />
+      </div>
+      <button type="button" class="filter-reset" data-filter-reset hidden>
+        Reset filters
+      </button>
+    </div>
+
+    <div class="filter-group" role="group" aria-label={`Filter by ${primaryLabel.toLowerCase()}`}>
+      <span class="filter-label">{primaryLabel}</span>
+      <div class="filter-pills">
+        <button
+          type="button"
+          class="filter-pill"
+          aria-pressed="true"
+          data-filter-group={primaryAttr}
+          data-filter-value=""
+        >
+          All
+        </button>
+        {primaryValues.map((value) => (
+          <button
+            type="button"
+            class="filter-pill"
+            aria-pressed="false"
+            data-filter-group={primaryAttr}
+            data-filter-value={value}
+          >
+            {value}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="filter-group" role="group" aria-label="Filter by tag">
+      <span class="filter-label">Tags</span>
+      <div class="filter-pills">
+        <button
+          type="button"
+          class="filter-pill"
+          aria-pressed="true"
+          data-filter-group="tag"
+          data-filter-value=""
+        >
+          All
+        </button>
+        {tags.map((tag) => (
+          <button
+            type="button"
+            class="filter-pill"
+            aria-pressed="false"
+            data-filter-group="tag"
+            data-filter-value={tag}
+          >
+            {tag}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../scripts/filter-list.ts"></script>

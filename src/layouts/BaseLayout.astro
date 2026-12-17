@@ -72,7 +72,7 @@ const hasCloudflareAnalytics = isPublicApproved && analytics.cloudflareBeaconTok
       <script is:inline type="application/ld+json" set:html={serializeJsonLd(structuredData)} />
     )}
     {hasGoatCounter && (
-      <script is:inline data-goatcounter={analytics.goatcounterEndpoint} async src="//gc.zgo.at/count.js"></script>
+      <script is:inline data-goatcounter={analytics.goatcounterEndpoint} async src="https://gc.zgo.at/count.js"></script>
     )}
     {hasCloudflareAnalytics && (
       <script
@@ -84,6 +84,7 @@ const hasCloudflareAnalytics = isPublicApproved && analytics.cloudflareBeaconTok
     )}
     <script is:inline>
       (() => {
+        document.documentElement.dataset.js = 'true';
         try {
           const saved = localStorage.getItem('personal-site-theme');
           const preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';

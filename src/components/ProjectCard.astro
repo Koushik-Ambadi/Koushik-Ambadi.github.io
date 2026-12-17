@@ -5,12 +5,30 @@ import StatusPill from './StatusPill.astro';
 interface Props {
   project: CollectionEntry<'projects'>;
   index: number;
+  headingLevel?: 'h2' | 'h3';
 }
 
-const { project, index } = Astro.props;
+const { project, index, headingLevel = 'h3' } = Astro.props;
+const HeadingTag = headingLevel;
+const searchCorpus = [
+  project.data.title,
+  project.data.eyebrow,
+  project.data.summary,
+  project.data.role,
+  project.data.status,
+  ...project.data.tags
+]
+  .join(' ')
+  .toLowerCase();
 ---
 
-<article class="project-card">
+<article
+  class="project-card"
+  data-filter-item
+  data-status={project.data.status}
+  data-tags={project.data.tags.join('|')}
+  data-search={searchCorpus}
+>
   <a class="project-card-link" href={`/work/${project.id}`}>
     <div class="project-card-top">
       <span class="project-number">{String(index + 1).padStart(2, '0')}</span>
@@ -23,7 +41,7 @@ const { project, index } = Astro.props;
     </div>
     <div class="project-card-copy">
       <p class="kicker">{project.data.eyebrow}</p>
-      <h3>{project.data.title}</h3>
+      <HeadingTag>{project.data.title}</HeadingTag>
       <p>{project.data.summary}</p>
       <ul class="tag-list" aria-label="Project tags">
         {project.data.tags.map((tag) => <li>{tag}</li>)}
