@@ -1,18 +1,18 @@
 # Professional content input
 
-Status: awaiting owner input. Every bracketed value in the preview remains a placeholder until it is supplied here or approved through the projection workflow.
+Status: owner input captured on 2026-12-17. Remaining blank fields are optional follow-ups, not rendered placeholders.
 
 Fill only what you are comfortable publishing. A blank answer means “omit,” not “invent.” Links, project names, employers, metrics and contact details are not public merely because they are available elsewhere.
 
 ## Identity and direction
 
-- Display name:
+- Display name: Ambadi Koushik
 - Full professional name, if different:
-- Pronouns, optional:
-- Primary professional title:
+- Pronouns, optional: he/him
+- Primary professional title: AI/ML Engineer
 - One-line positioning statement:
-- City/country or remote preference:
-- Current availability or collaboration status:
+- City/country or remote preference: Hyderabad, India; open to relocation across India and internationally with visa support
+- Current availability or collaboration status: available for freelance and searching for new full time positions
 - Short biography (80–150 words):
 - Three current technical/domain focus areas:
 - Three engineering principles with a concrete example for each:
@@ -57,9 +57,9 @@ Choose three to six projects. For each:
 
 - Topics you want to write about:
 - Existing articles/talks/publications:
-- GitHub URL:
-- LinkedIn URL:
-- Professional email:
+- GitHub URL: https://github.com/Koushik-Ambadi
+- LinkedIn URL: www.linkedin.com/in/ambadi-koushik
+- Professional email: koushikambadi.jobs@gmail.com
 - Optional: personal blog, X, Mastodon, YouTube, Google Scholar, ORCID, Dev.to, Medium, Stack Overflow, or other profiles:
 - Profiles that should not be linked:
 
@@ -67,10 +67,10 @@ Choose three to six projects. For each:
 
 - Tone: concise / technical / conversational / other:
 - Preferred accent colors or visual references:
-- Resume/CV download: yes/no; approved file:
-- Contact form or email link only:
+- Resume/CV download: yes/no; approved file: yes
+- Contact form or email link only: either way
 - Accessibility needs or browser/device priorities:
-- Any content you never want published:
+- Any content you never want published: Personal information outside professional context, including compensation and health details.
 
 ## Approval
 
