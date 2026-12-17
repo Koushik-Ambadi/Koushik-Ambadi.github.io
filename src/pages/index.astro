@@ -4,15 +4,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { proofStrip, site } from '../data/site';
+import { buildCanonicalUrl, buildPersonAndWebSiteSchema } from '../lib/seo';
 
 const projects = (await getCollection('projects'))
   .filter((project) => project.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
 
 const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.data.order);
+const pageDescription = 'Evidence-backed AI/ML engineering work, systems architecture decisions, experiments, and professional direction by Ambadi Koushik.';
+const structuredData = buildPersonAndWebSiteSchema(buildCanonicalUrl('/', Astro.site), pageDescription);
 ---
 
-<BaseLayout title="Home" description="A private-preview personal website for evidence-backed engineering work, decisions, experiments, and professional direction.">
+<BaseLayout title="Home" description={pageDescription} structuredData={structuredData}>
   <section class="hero section-pad">
     <div class="hero-topline">
       <span class="availability-dot" aria-hidden="true"></span>

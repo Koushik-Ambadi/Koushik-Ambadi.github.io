@@ -2,9 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { site } from '../data/site';
+import { buildCanonicalUrl, buildPersonAndWebSiteSchema } from '../lib/seo';
+
+const pageDescription = 'Professional background, engineering approach, principles, and current direction.';
+const structuredData = buildPersonAndWebSiteSchema(buildCanonicalUrl('/about', Astro.site), pageDescription);
 ---
 
-<BaseLayout title="About" description="Professional background, engineering approach, principles, and current direction.">
+<BaseLayout title="About" description={pageDescription} structuredData={structuredData}>
   <section class="page-hero section-pad">
     <p class="kicker">About / career and working philosophy</p>
     <h1>Applied AI,<br /><span class="highlight">grounded in systems.</span></h1>

@@ -1,21 +1,37 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { analytics, site } from '../data/site';
 import projection from '../data/projection.json';
+import { buildCanonicalUrl, serializeJsonLd } from '../lib/seo';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
   pageClass?: string;
+  ogType?: 'website' | 'article';
+  structuredData?: Record<string, unknown>;
+  noindex?: boolean;
 }
 
-const { title, description, pageClass = '' } = Astro.props;
+const {
+  title,
+  description,
+  pageClass = '',
+  ogType = 'website',
+  structuredData,
+  noindex = false
+} = Astro.props;
+
 const fullTitle = title === 'Home' ? `${site.owner} — AI/ML Engineer` : `${title} — ${site.owner}`;
 const isPublicApproved = projection.publicApproval === true && projection.publicationState === 'approved_public';
-const robotsContent = isPublicApproved ? 'index, follow' : 'noindex, nofollow, noarchive';
-const canonicalUrl = isPublicApproved && Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
+const allowIndexing = isPublicApproved && !noindex;
+const robotsContent = allowIndexing ? 'index, follow' : 'noindex, nofollow, noarchive';
+const canonicalUrl = allowIndexing ? buildCanonicalUrl(Astro.url.pathname, Astro.site) : null;
+const ogUrl = canonicalUrl ?? buildCanonicalUrl(Astro.url.pathname, Astro.site);
+const hasGoatCounter = isPublicApproved && analytics.goatcounterEndpoint.length > 0;
+const hasCloudflareAnalytics = isPublicApproved && analytics.cloudflareBeaconToken.length > 0;
 ---
 
 <!doctype html>
@@ -28,8 +44,33 @@ const canonicalUrl = isPublicApproved && Astro.site ? new URL(Astro.url.pathname
     <meta name="theme-color" content="#f2efe6" />
     <meta name="generator" content={Astro.generator} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {isPublicApproved && <link rel="alternate" type="application/rss+xml" title={`${site.owner} — Engineering Notes`} href="/rss.xml" />}
+    {isPublicApproved && <link rel="sitemap" type="application/xml" href="/sitemap.xml" />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:site_name" content={site.owner} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
+    {structuredData && allowIndexing && (
+      <script is:inline type="application/ld+json" set:html={serializeJsonLd(structuredData)} />
+    )}
+    {hasGoatCounter && (
+      <script is:inline data-goatcounter={analytics.goatcounterEndpoint} async src="//gc.zgo.at/count.js"></script>
+    )}
+    {hasCloudflareAnalytics && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: analytics.cloudflareBeaconToken })}
+      ></script>
+    )}
     <script is:inline>
       (() => {
         try {
@@ -52,5 +93,25 @@ const canonicalUrl = isPublicApproved && Astro.site ? new URL(Astro.url.pathname
       </main>
       <Footer />
     </div>
+    <script is:inline>
+      (() => {
+        document.addEventListener('click', (event) => {
+          const target = event.target instanceof Element ? event.target.closest('[data-track]') : null;
+          if (!target) return;
+          const name = target.getAttribute('data-track');
+          if (!name) return;
+          const label = target.getAttribute('data-track-label') || '';
+          const href = target.getAttribute('href') || '';
+          window.dispatchEvent(new CustomEvent('site:track', { detail: { event: name, label, href } }));
+          if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+            window.goatcounter.count({
+              path: 'event/' + name,
+              title: label || name,
+              event: true
+            });
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
