@@ -189,7 +189,7 @@
   :root[data-theme='dark'] .method-section { background: #eff1e8; color: #171a16; }
   .method-section .section-heading p { color: color-mix(in srgb, currentColor 66%, transparent); }
   .method-section .section-index { color: var(--lime); }
-  .principles-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+  .principles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
   .principle-card { min-height: 18rem; padding: 1.6rem; border-right: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
   .principle-card:last-child { border-right: 0; }
   .principle-card > span { display: block; margin-bottom: clamp(4rem, 8vw, 7rem); font-family: ui-monospace, monospace; color: var(--lime); }

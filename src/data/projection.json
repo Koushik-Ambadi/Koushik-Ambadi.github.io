@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "kbRevision": "cfaf7fe",
+  "kbRevision": "b935011",
   "generatedDate": "2026-12-17",
   "publicationState": "review_required",
   "publicApproval": false,
@@ -8,7 +8,7 @@
     {
       "id": "professional-profile-2026-12",
       "contentType": "profile",
-      "claimIds": ["PWP-C004", "PWP-C005", "PWP-C006", "PWP-C007", "PWP-C008", "PWP-C009", "PWP-C010", "PWP-C012"],
+      "claimIds": ["PWP-C004", "PWP-C005", "PWP-C006", "PWP-C008", "PWP-C009", "PWP-C010", "PWP-C012", "PWP-C015"],
       "approval": "review_required",
       "freshness": "Owner statement and historical resume reviewed 2026-12-17",
       "limitations": "Employment, functional role descriptions, education, availability, and personal-project attribution are owner statements pending public release approval."
@@ -16,10 +16,28 @@
     {
       "id": "selected-project-set-2026-12",
       "contentType": "project",
-      "claimIds": ["TESTRX-C001", "TESTRX-C006", "REVIEW-C001", "REVIEW-C009", "ASSISTANT-C004", "ASSISTANT-C008", "STRUCTURE-C002", "STRUCTURE-C003", "STRUCTURE-C004", "OPPINTEL-C001", "OPPINTEL-C002", "PPT-C001", "PPT-C003"],
+      "claimIds": [
+        "TESTRX-C001", "TESTRX-C002", "TESTRX-C003", "TESTRX-C004", "TESTRX-C006",
+        "REVIEW-C001", "REVIEW-C008", "REVIEW-C009",
+        "ASSISTANT-C004", "ASSISTANT-C007", "ASSISTANT-C008", "ASSISTANT-LOCAL-C001",
+        "STRUCTURE-C002", "STRUCTURE-C003", "STRUCTURE-C004",
+        "OPPINTEL-C001", "OPPINTEL-C002",
+        "PPT-C001", "PPT-C002", "PPT-C003"
+      ],
       "approval": "review_required",
-      "freshness": "Selected from KB revision cfaf7fe on 2026-12-17",
+      "freshness": "Selected from KB revision b935011 on 2026-12-17",
       "limitations": "Technical mechanics are evidence-backed at pinned project revisions; contribution, employer attribution, adoption, production operation, and impact remain bounded separately."
+    },
+    {
+      "id": "engineering-notes-2026-12",
+      "contentType": "note",
+      "claimIds": [
+        "TESTRX-C001", "TESTRX-C002", "TESTRX-C003", "TESTRX-C004", "TESTRX-C006",
+        "REVIEW-C001", "ASSISTANT-C004", "MULTIAGENT-C001"
+      ],
+      "approval": "review_required",
+      "freshness": "Selected from KB revision b935011 on 2026-12-17",
+      "limitations": "Cross-project interpretations and recorded benchmark comparisons remain bounded by their underlying evaluation datasets and unfinished-system boundaries."
     },
     {
       "id": "professional-contact-2026-12",

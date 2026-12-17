@@ -31,7 +31,16 @@ import { site } from '../data/site';
   </section>
 
   <section class="section-pad ruled-section">
-    <SectionHeading eyebrow="Principles" title="A working system for engineering decisions." text="These principles recur across retrieval, code intelligence, personal-data systems, analytics, and automation. They are defaults, not universal rules." index="02" />
+    <SectionHeading eyebrow="Capabilities" title="Technical scope grounded in inspected work." text="Grouped from recorded project evidence across retrieval, agent tooling, static code intelligence, and deterministic data workflows." index="02" />
+    <div class="principles-grid">
+      {site.capabilities.map((cap) => (
+        <article class="principle-card"><span>{cap.number}</span><h3>{cap.title}</h3><p>{cap.text}</p></article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad ruled-section">
+    <SectionHeading eyebrow="Principles" title="A working system for engineering decisions." text="These principles recur across retrieval, code intelligence, personal-data systems, analytics, and automation. They are defaults, not universal rules." index="03" />
     <div class="principles-grid">
       {site.principles.map((principle) => (
         <article class="principle-card"><span>{principle.number}</span><h3>{principle.title}</h3><p>{principle.text}</p></article>

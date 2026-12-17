@@ -60,7 +60,29 @@ export const site = {
     }
   ],
   desiredWork:
-    'Applied AI roles where retrieval, automation, data, and software engineering meet—especially systems that reduce repeated manual work, improve monitoring, and support evidence-backed decisions.'
+    'Applied AI roles where retrieval, automation, data, and software engineering meet—especially systems that reduce repeated manual work, improve monitoring, and support evidence-backed decisions.',
+  capabilities: [
+    {
+      number: '01',
+      title: 'Retrieval & LLM Evaluation',
+      text: 'Hybrid dense/sparse retrieval, reranking trade-offs, benchmark design (Recall@k, MRR, token budgets), and fine-tuning loss-masking diagnostics.'
+    },
+    {
+      number: '02',
+      title: 'Bounded Agent & MCP Systems',
+      text: 'Typed MCP tool contracts, prepare/commit approval gates, immutable provenance separation, and schema-constrained structured generation.'
+    },
+    {
+      number: '03',
+      title: 'Compiler & Code Intelligence',
+      text: 'CMake compilation databases, libclang AST/declaration extraction, static scope checks, and deterministic validation before model calls.'
+    },
+    {
+      number: '04',
+      title: 'Data & Deterministic Analytics',
+      text: 'Python service engineering, SQLite/migration discipline, scraping with hybrid ranking, and reproducible synthetic fixture QA.'
+    }
+  ]
 } as const;
 
 export const proofStrip = [
