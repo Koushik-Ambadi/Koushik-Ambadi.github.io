@@ -1,6 +1,6 @@
 # Architecture
 
-Status: static rendering and evidence-backed review projection implemented locally; public approval and release layers remain deferred.
+Status: static rendering, approved public projection, SEO discovery endpoints, progressive-enhancement filtering, and GitHub Pages CI/CD implemented.
 
 ## Authority flow
 
@@ -27,11 +27,11 @@ The KB owns whether a statement is supported. This repository owns whether an ap
 
 ## Implemented components
 
-1. `schemas/projection.schema.json` defines the versioned boundary; `src/data/projection.json` pins KB revision `cfaf7fe`, cites selected claim IDs, is explicitly `review_required`, excludes never-publish claim `PWP-C011`, and denies public approval.
-2. `src/data/site.ts` holds owner-supplied identity, functional career descriptions, education, availability and contact content. Astro collections hold six evidence-bounded project studies and three technical notes derived from named KB records without copying raw corpus payloads.
-3. Astro 7 statically renders the Home, About, Work, Notes, Contact and 404 route families into fifteen HTML files.
-4. The build validator checks route presence, preview/noindex guards, schema/projection invariants, unresolved placeholders, inactive links, prohibited private fields, document structure and local-path leakage. Playwright and axe verify semantic rendering, contact destinations, privacy exclusions, navigation, theme persistence, accessibility and viewport overflow on desktop and mobile Chrome.
-5. Static CSS provides the responsive editorial presentation; the only client script initializes and persists the color theme.
+1. `schemas/projection.schema.json` defines the versioned boundary; `src/data/projection.json` pins KB revision `b935011`, cites all selected claim IDs under `approved_public` (`publicApproval: true`), and excludes never-publish claim `PWP-C011` plus deferred `PWP-I010`/`PWP-I011`.
+2. `src/data/site.ts` holds owner-supplied identity, functional career descriptions, education, availability and contact content. Astro collections hold nine evidence-bounded project case studies and five technical notes derived from named KB records without copying raw corpus payloads or exposing private repository links.
+3. Astro 7 statically renders Home, About, Work (index + 9 case studies), Notes (index + 5 notes), Contact, 404, plus `sitemap.xml`, `rss.xml`, and `llms.txt`.
+4. The build validator checks all 20 HTML routes, canonicals, JSON-LD, `sitemap.xml`/`rss.xml`/`llms.txt`, schema/projection invariants, `< 3 KB` filter JS and `< 5 KB` total JS budgets, unresolved placeholders, inactive links, prohibited private fields/repo URLs and local-path leakage. Playwright and axe verify rendering, zero console errors, filtering, no-JS fallback, outbound `[data-track]` + GoatCounter hooks, contact destinations, privacy exclusions and viewport overflow on desktop and mobile Chrome.
+5. Static CSS provides the responsive editorial presentation; client scripts stay minimal (theme initialization/persistence, outbound `[data-track]`, citation copy, and the `< 3 KB` progressive-enhancement filter module).
 
 ## Deferred release components
 

@@ -2,10 +2,10 @@
 
 | ID | State | Issue / risk | Revisit condition |
 |---|---|---|---|
-| PWP-I001 | Open | Remote repository, visibility and hosting destination are undecided. | User selects the destination and public/private posture. |
-| PWP-I002 | Partially resolved | A schema and claim-bearing review projection exist, but no approved public projection exists. | Owner reviews the rendered content and approves or corrects the bounded projection. |
-| PWP-I003 | Open | Astro, GitHub Pages, Actions, domain, Cloudflare and analytics assumptions are discussion-era proposals. | Revalidate against current authoritative documentation and requirements. |
-| PWP-I004 | Open | No first-release claim allowlist or publication approval exists. | Owner approves a bounded projection. |
+| PWP-I001 | Resolved | Remote repository, visibility and hosting destination selected (`Koushik-Ambadi/Koushik-Ambadi.github.io`, GitHub Pages). | Reopen if custom domain or host changes. |
+| PWP-I002 | Resolved | `src/data/projection.json` is set to `approved_public` (`publicApproval: true`) at KB revision `b935011` with 9 case studies and 5 notes. | Re-approve upon future material KB revisions. |
+| PWP-I003 | Resolved | Astro 7.5.2, GitHub Pages, and GitHub Actions CI/Deploy workflows verified and active; analytics stays opt-in via `PUBLIC_ANALYTICS_GOATCOUNTER_ENDPOINT`. | Revisit if custom domain, Cloudflare, or analytics provider changes. |
+| PWP-I004 | Resolved | Explicit claim allowlist registered in `src/data/projection.json` (`approved_public`). | Update whenever new claims enter the site. |
 | PWP-I005 | Open | Material-change threshold is qualitative only. | Define endpoint-specific triggers and review cadence. |
 | PWP-I006 | Partially resolved | Local implementation and quality evidence exist; deployment and rollback evidence do not. | Hosting gate creates and verifies release controls. |
 | PWP-I007 | Mitigated | The machine-wide Node 22.19.0 runtime is below Astro 7.5.2's Node 22.23.4 minimum. | Project-local Node 22.23.4 is pinned for development; hosting/CI must explicitly provide a supported runtime before this issue can close. |

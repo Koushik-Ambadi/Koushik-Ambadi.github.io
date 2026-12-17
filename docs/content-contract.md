@@ -1,6 +1,6 @@
 # Content contract
 
-Status: review-required professional and project projection implemented; public release remains unapproved.
+Status: approved public projection (`b935011`) implemented across 9 case studies and 5 engineering notes; `PWP-I010` and `PWP-I011` remain intentionally omitted.
 
 ## Audience and purpose
 
@@ -24,17 +24,17 @@ Every material content item must carry or resolve to:
 
 Identity/current focus, representative projects, experience, decisions/trade-offs, problem/solution and failure records, technology/concept maps, domain/workflow insights, experiments, technical notes, goals/current questions and approved contact/profile links.
 
-The current preview selects a smaller evidence-backed subset: identity/career context, six representative projects, three technical notes and professional contact destinations. A content family with no usable evidence remains absent rather than filled by generated copy. The manifest remains `publicApproval: false` until owner review.
+The current approved public selection covers identity/career context, nine representative projects (public and generalized private work), five technical notes and professional contact destinations. A content family with no usable evidence remains absent rather than filled by generated copy. Resume download (`PWP-I011`) and optional credential URLs (`PWP-I010`) remain excluded until owner confirmation.
 
-## Implemented preview model
+## Implemented projection model
 
 - `schemas/projection.schema.json` owns manifest shape and publication states.
-- `src/data/projection.json` pins KB revision `cfaf7fe`, records selected claim IDs and preserves owner-statement/project-evidence limitations.
+- `src/data/projection.json` pins KB revision `b935011`, records selected claim IDs under `approved_public` (`publicApproval: true`) and preserves project-evidence and owner-statement limitations.
 - `src/content.config.ts` validates project and note frontmatter.
-- `src/data/site.ts` owns the rendered professional identity, functional career timeline, focus, principles, social links and proof strip.
+- `src/data/site.ts` owns the rendered professional identity, functional career timeline, focus, principles, social links, collaboration scope and proof strip.
 - `docs/owner-input.md` is the owner questionnaire; it is input for review, not automatic publication approval.
 
-The build fails if review-required content claims public approval, lacks claim IDs, includes never-publish compensation claim `PWP-C011`, loses `noindex`, contains a bracketed content placeholder or inactive `#` link, exposes a drive path or prohibited private field, or fails the expected route/document contract.
+The build fails if unapproved/review-required states claim public approval, lacks claim IDs, includes never-publish compensation claim `PWP-C011`, exposes private repository URLs, contains a bracketed content placeholder or inactive `#` link, exposes a drive path or prohibited private field, exceeds client JS budgets, or fails the expected 20-route/document contract.
 
 ## Current selection rationale
 
