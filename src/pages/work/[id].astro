@@ -2,6 +2,8 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatusPill from '../../components/StatusPill.astro';
+import CiteBlock from '../../components/CiteBlock.astro';
+import { buildCanonicalUrl, buildProjectSchema } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -11,9 +13,11 @@ export async function getStaticPaths() {
 interface Props { project: CollectionEntry<'projects'>; }
 const { project } = Astro.props;
 const { Content } = await render(project);
+const canonicalUrl = buildCanonicalUrl(`/work/${project.id}`, Astro.site);
+const structuredData = buildProjectSchema(project, canonicalUrl, Astro.site);
 ---
 
-<BaseLayout title={project.data.title} description={project.data.summary} pageClass="detail-page">
+<BaseLayout title={project.data.title} description={project.data.summary} pageClass="detail-page" ogType="article" structuredData={structuredData}>
   <article>
     <header class="detail-hero section-pad">
       <a class="detail-back" href="/work"><span aria-hidden="true">←</span> All work</a>
@@ -35,7 +39,24 @@ const { Content } = await render(project);
         <p class="kicker">Evidence boundary</p>
         <p>{project.data.evidence.limitations}</p>
         <ul class="tag-list">{project.data.tags.map((tag) => <li>{tag}</li>)}</ul>
-        {project.data.publicUrl && <a class="text-link detail-source-link" href={project.data.publicUrl} target="_blank" rel="noreferrer">View public repository <span aria-hidden="true">↗</span></a>}
+        {project.data.publicUrl && (
+          <a
+            class="text-link detail-source-link"
+            href={project.data.publicUrl}
+            target="_blank"
+            rel="noreferrer"
+            data-track="outbound-project-repo"
+            data-track-label={project.data.title}
+          >
+            View public repository <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        <CiteBlock
+          title={project.data.title}
+          canonicalUrl={canonicalUrl}
+          kindLabel={project.data.eyebrow}
+          dateOrPeriod={project.data.period}
+        />
       </aside>
       <div class="prose"><Content /></div>
     </div>

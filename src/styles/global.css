@@ -247,6 +247,12 @@
   .detail-aside { position: sticky; top: 2rem; padding: 1.2rem; border: 1px solid var(--line); background: var(--paper-raised); }
   .detail-aside > p:not(.kicker) { margin-top: .9rem; color: var(--ink-soft); font-size: .85rem; }
   .detail-source-link { margin-top: 1.5rem; font-size: .82rem; }
+  .cite-block { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  .cite-text { margin-top: .6rem; color: var(--ink-soft); font-size: .78rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .cite-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .8rem; }
+  .cite-url { color: var(--ink-soft); font-family: ui-monospace, monospace; font-size: .7rem; overflow-wrap: anywhere; }
+  .cite-copy-btn { padding: .35rem .7rem; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
+  .cite-copy-btn:hover { border-color: var(--blue); color: var(--blue); }
   .prose { max-width: 48rem; }
   .prose h2 { margin: 4rem 0 1.2rem; font-size: clamp(2rem, 4vw, 4.2rem); }
   .prose h2:first-child { margin-top: 0; }

@@ -1,6 +1,8 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CiteBlock from '../../components/CiteBlock.astro';
+import { buildCanonicalUrl, buildNoteSchema } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const notes = await getCollection('notes');
@@ -10,9 +12,11 @@ export async function getStaticPaths() {
 interface Props { note: CollectionEntry<'notes'>; }
 const { note } = Astro.props;
 const { Content } = await render(note);
+const canonicalUrl = buildCanonicalUrl(`/notes/${note.id}`, Astro.site);
+const structuredData = buildNoteSchema(note, canonicalUrl, Astro.site);
 ---
 
-<BaseLayout title={note.data.title} description={note.data.description} pageClass="detail-page">
+<BaseLayout title={note.data.title} description={note.data.description} pageClass="detail-page" ogType="article" structuredData={structuredData}>
   <article>
     <header class="detail-hero note-detail-hero section-pad">
       <a class="detail-back" href="/notes"><span aria-hidden="true">←</span> All notes</a>
@@ -22,7 +26,17 @@ const { Content } = await render(note);
       <ul class="tag-list">{note.data.tags.map((tag) => <li>{tag}</li>)}</ul>
     </header>
     <div class="detail-layout section-pad">
-      <aside class="detail-aside"><p class="kicker">Source status</p><p>{note.data.evidence.sourceLabel}</p><p>{note.data.evidence.limitations}</p></aside>
+      <aside class="detail-aside">
+        <p class="kicker">Source status</p>
+        <p>{note.data.evidence.sourceLabel}</p>
+        <p>{note.data.evidence.limitations}</p>
+        <CiteBlock
+          title={note.data.title}
+          canonicalUrl={canonicalUrl}
+          kindLabel={note.data.kind}
+          dateOrPeriod={note.data.dateLabel}
+        />
+      </aside>
       <div class="prose"><Content /></div>
     </div>
   </article>

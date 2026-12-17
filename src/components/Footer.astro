@@ -30,7 +30,19 @@ const isPublicApproved = projection.publicApproval === true && projection.public
     <div>
       <p class="footer-heading">Elsewhere</p>
       <ul class="footer-links">
-        {site.socials.map((item) => <li><a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noreferrer' : undefined}>{item.label}</a></li>)}
+        {site.socials.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              target={item.href.startsWith('http') ? '_blank' : undefined}
+              rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
+              data-track={`outbound-${item.label.toLowerCase()}`}
+              data-track-label={`footer-${item.label.toLowerCase()}`}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </div>

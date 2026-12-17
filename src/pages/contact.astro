@@ -10,7 +10,7 @@ import { site } from '../data/site';
     <div class="contact-grid">
       <div>
         <p class="lede">I am open to full-time AI/ML and Data & AI roles, freelance engineering work, and technical conversations around retrieval, automation, developer tools, evaluation, and finance-focused AI systems.</p>
-        <a class="button button-primary" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="button button-primary" href={`mailto:${site.email}`} data-track="outbound-email" data-track-label="contact-primary-email">{site.email}</a>
       </div>
       <div class="contact-prompts">
         <p class="kicker">Useful context to include</p>
@@ -23,7 +23,13 @@ import { site } from '../data/site';
     </div>
     <div class="social-grid">
       {site.socials.map((social) => (
-        <a href={social.href} target={social.href.startsWith('http') ? '_blank' : undefined} rel={social.href.startsWith('http') ? 'noreferrer' : undefined}>
+        <a
+          href={social.href}
+          target={social.href.startsWith('http') ? '_blank' : undefined}
+          rel={social.href.startsWith('http') ? 'noreferrer' : undefined}
+          data-track={`outbound-${social.label.toLowerCase()}`}
+          data-track-label={`contact-${social.label.toLowerCase()}`}
+        >
           <span>{social.label}</span><strong>{social.value}</strong><span aria-hidden="true">↗</span>
         </a>
       ))}

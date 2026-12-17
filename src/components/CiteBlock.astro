@@ -1,0 +1,51 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  canonicalUrl: string;
+  kindLabel: string;
+  dateOrPeriod: string;
+}
+
+const { title, canonicalUrl, kindLabel, dateOrPeriod } = Astro.props;
+const citationText = `${site.owner}. "${title}." ${kindLabel} (${dateOrPeriod}). ${canonicalUrl}`;
+---
+
+<div class="cite-block">
+  <p class="kicker">Cite / Reference</p>
+  <p class="cite-text">{citationText}</p>
+  <div class="cite-actions">
+    <code class="cite-url">{canonicalUrl}</code>
+    <button
+      type="button"
+      class="cite-copy-btn"
+      data-cite-text={citationText}
+      data-track="cite-copy"
+      data-track-label={title}
+    >
+      Copy citation
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('.cite-copy-btn').forEach((button) => {
+      if (button.dataset.bound === 'true') return;
+      button.dataset.bound = 'true';
+      button.addEventListener('click', async () => {
+        const text = button.getAttribute('data-cite-text');
+        if (!text || !navigator.clipboard) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          const original = button.textContent;
+          button.textContent = 'Copied';
+          setTimeout(() => {
+            button.textContent = original || 'Copy citation';
+          }, 1800);
+        } catch {}
+      });
+    });
+  })();
+</script>

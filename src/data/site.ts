@@ -91,3 +91,12 @@ export const proofStrip = [
   { label: 'Foundation', value: 'CSE · AI/ML' },
   { label: 'Current direction', value: 'AI × systems' }
 ] as const;
+
+export const analytics = {
+  /**
+   * Cookieless, zero-PII analytics endpoints supplied via public env vars at build time.
+   * Leave unset in local/preview builds; no personal tokens are hardcoded in source.
+   */
+  goatcounterEndpoint: (import.meta.env.PUBLIC_ANALYTICS_GOATCOUNTER_ENDPOINT ?? '').trim(),
+  cloudflareBeaconToken: (import.meta.env.PUBLIC_ANALYTICS_CF_TOKEN ?? '').trim()
+} as const;
