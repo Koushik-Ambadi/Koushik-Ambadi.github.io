@@ -62,7 +62,20 @@ export function buildPersonAndWebSiteSchema(siteUrl: string, pageDescription: st
           '@type': 'CollegeOrUniversity',
           name: 'SRM University-AP'
         },
-        knowsAbout: site.capabilities.map((cap) => cap.title)
+        knowsAbout: [
+          ...site.capabilities.map((cap) => cap.title),
+          ...site.technicalStack
+        ],
+        makesOffer: site.collaborationScope.map((scope) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: scope.title,
+            serviceType: scope.serviceType,
+            description: scope.text,
+            areaServed: ['Hyderabad, India', 'Remote']
+          }
+        }))
       },
       {
         '@type': 'WebSite',
@@ -157,6 +170,76 @@ export function buildNoteSchema(
         { name: 'Home', url: `${origin}/` },
         { name: 'Notes', url: `${origin}/notes` },
         { name: note.data.title, url: canonicalUrl }
+      ])
+    ]
+  };
+}
+
+export function buildCollectionPageSchema(
+  kind: 'work' | 'notes',
+  canonicalUrl: string,
+  pageDescription: string,
+  items: Array<{ title: string; url: string; description: string }>,
+  siteBase?: URL | string
+) {
+  const origin = new URL(siteBase ? siteBase.toString() : SITE_FALLBACK_URL).origin;
+  const pageName = kind === 'work' ? 'Work — Selected AI/ML, RAG, MCP & Python Systems' : 'Engineering Notes — RAG, MCP & Evaluation';
+  const label = kind === 'work' ? 'Work' : 'Notes';
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonicalUrl}#collection`,
+        url: canonicalUrl,
+        name: pageName,
+        description: pageDescription,
+        inLanguage: 'en',
+        author: { '@id': `${origin}/#person` },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: items.map((item, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: item.title,
+            description: item.description,
+            url: item.url
+          }))
+        }
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', url: `${origin}/` },
+        { name: label, url: canonicalUrl }
+      ])
+    ]
+  };
+}
+
+export function buildContactPageSchema(
+  canonicalUrl: string,
+  pageDescription: string,
+  siteBase?: URL | string
+) {
+  const origin = new URL(siteBase ? siteBase.toString() : SITE_FALLBACK_URL).origin;
+  const personSchema = buildPersonAndWebSiteSchema(canonicalUrl, pageDescription)['@graph'][0];
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      personSchema,
+      {
+        '@type': 'ContactPage',
+        '@id': `${canonicalUrl}#contact`,
+        url: canonicalUrl,
+        name: `Contact — ${site.owner}`,
+        description: pageDescription,
+        inLanguage: 'en',
+        mainEntity: { '@id': `${origin}/#person` }
+      },
+      buildBreadcrumbSchema([
+        { name: 'Home', url: `${origin}/` },
+        { name: 'Contact', url: canonicalUrl }
       ])
     ]
   };

@@ -82,6 +82,41 @@ export const site = {
       title: 'Data & Deterministic Analytics',
       text: 'Python service engineering, SQLite/migration discipline, scraping with hybrid ranking, and reproducible synthetic fixture QA.'
     }
+  ],
+  technicalStack: [
+    'Python',
+    'Retrieval-Augmented Generation (RAG)',
+    'LLM Evaluation (Recall@k, MRR)',
+    'Model Context Protocol (MCP)',
+    'Agent Workflows & Prepare/Commit Gates',
+    'libclang & CMake Static Analysis',
+    'SQLite',
+    'PySpark',
+    'BigQuery',
+    'GCP',
+    'python-pptx',
+    'Portfolio Analytics (XIRR)',
+    'Structured Generation'
+  ],
+  collaborationScope: [
+    {
+      number: '01',
+      title: 'Full-Time AI/ML & Data Roles',
+      serviceType: 'Full-Time Engineering',
+      text: 'Open to full-time AI/ML and Data & AI engineering roles in Hyderabad, India (or relocation / remote) spanning retrieval, LLM evaluation, and Python/PySpark/BigQuery pipelines.'
+    },
+    {
+      number: '02',
+      title: 'Freelance RAG & LLM Evaluation',
+      serviceType: 'Freelance AI/ML Engineering',
+      text: 'Hybrid dense/sparse retrieval pipelines, reranking trade-off benchmarks (Recall@k, MRR, token budgets), and evidence-grounded LLM applications.'
+    },
+    {
+      number: '03',
+      title: 'Freelance MCP & Python Automation',
+      serviceType: 'Freelance Automation & Tooling',
+      text: 'Typed Model Context Protocol (MCP) servers with two-phase prepare/commit approval gates, libclang/CMake static analysis, schema-validated python-pptx decks, and deterministic analytics.'
+    }
   ]
 } as const;
 
