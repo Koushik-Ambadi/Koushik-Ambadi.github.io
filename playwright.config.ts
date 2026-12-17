@@ -21,11 +21,11 @@ export default defineConfig({
   projects: [
     {
       name: 'desktop-chrome',
-      use: { ...devices['Desktop Chrome'], channel: 'chrome' }
+      use: { ...devices['Desktop Chrome'], channel: process.env.CI ? undefined : 'chrome' }
     },
     {
       name: 'mobile-chrome',
-      use: { ...devices['Pixel 7'], channel: 'chrome' }
+      use: { ...devices['Pixel 7'], channel: process.env.CI ? undefined : 'chrome' }
     }
   ]
 });

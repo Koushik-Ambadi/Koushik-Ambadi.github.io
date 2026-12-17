@@ -1,6 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import projection from '../../src/data/projection.json' with { type: 'json' };
 
+const isPublicApproved = projection.publicApproval === true && projection.publicationState === 'approved_public';
+const expectedRobotsPattern = isPublicApproved ? /index,\s*follow/ : /noindex/;
 const routes = ['/', '/about', '/work', '/notes', '/contact'];
 
 for (const route of routes) {
@@ -8,7 +11,7 @@ for (const route of routes) {
     await page.goto(route);
     await expect(page.locator('main h1')).toHaveCount(1);
     await expect(page.locator('main')).toBeVisible();
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', expectedRobotsPattern);
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])

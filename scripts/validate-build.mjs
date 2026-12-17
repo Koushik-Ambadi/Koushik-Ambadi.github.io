@@ -23,6 +23,8 @@ const expectedRoutes = [
 
 const failures = [];
 const htmlByRoute = new Map();
+const projection = JSON.parse(await readFile(new URL('../src/data/projection.json', import.meta.url), 'utf8'));
+const isPublicApproved = projection.publicApproval === true && projection.publicationState === 'approved_public';
 
 for (const route of expectedRoutes) {
   const url = new URL(route, dist);
@@ -40,7 +42,12 @@ for (const [route, html] of htmlByRoute) {
   if (h1Count !== 1) failures.push(`${route}: expected exactly one h1, found ${h1Count}`);
   if (!html.includes('<html lang="en"')) failures.push(`${route}: missing document language`);
   if (!html.includes('name="viewport"')) failures.push(`${route}: missing viewport metadata`);
-  if (!html.includes('noindex, nofollow, noarchive')) failures.push(`${route}: preview robots guard missing`);
+  if (isPublicApproved) {
+    if (!html.includes('content="index, follow"')) failures.push(`${route}: public robots meta missing`);
+    if (html.includes('noindex')) failures.push(`${route}: approved public build must not emit noindex`);
+  } else {
+    if (!html.includes('noindex, nofollow, noarchive')) failures.push(`${route}: preview robots guard missing`);
+  }
   if (!html.includes('class="skip-link"')) failures.push(`${route}: skip link missing`);
   if (/([A-Z]:\\|file:\/\/)/.test(html)) failures.push(`${route}: contains a private machine path`);
   if (/\[(?:Your|Add|Describe|YYYY|00|Primary|Professional|Current|City|Engineering|Domain|Technology)/i.test(html)) {
@@ -51,9 +58,13 @@ for (const [route, html] of htmlByRoute) {
 }
 
 const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8');
-if (!/Disallow:\s*\//.test(robots)) failures.push('robots.txt: private-preview deny rule missing');
+if (!isPublicApproved && !/Disallow:\s*\//.test(robots)) {
+  failures.push('robots.txt: private-preview deny rule missing');
+}
+if (isPublicApproved && /Disallow:\s*\/\s*$/m.test(robots)) {
+  failures.push('robots.txt: approved public build must not disallow all crawling');
+}
 
-const projection = JSON.parse(await readFile(new URL('../src/data/projection.json', import.meta.url), 'utf8'));
 const projectionSchema = JSON.parse(await readFile(new URL('../schemas/projection.schema.json', import.meta.url), 'utf8'));
 const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv);
