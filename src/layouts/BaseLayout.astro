@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
@@ -10,7 +11,7 @@ interface Props {
 }
 
 const { title, description, pageClass = '' } = Astro.props;
-const fullTitle = title === 'Home' ? '[Your name] — [Professional identity]' : `${title} — [Your name]`;
+const fullTitle = title === 'Home' ? `${site.owner} — AI/ML Engineer` : `${title} — ${site.owner}`;
 ---
 
 <!doctype html>

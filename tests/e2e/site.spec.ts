@@ -31,13 +31,24 @@ test('primary navigation and theme preference work', async ({ page }) => {
 });
 
 test('project and note detail routes render evidence boundaries', async ({ page }) => {
-  await page.goto('/work/featured-system');
+  await page.goto('/work/testrx-retriever');
   await expect(page.getByText('Evidence boundary')).toBeVisible();
-  await expect(page.getByText('Awaiting approved KB projection')).toBeVisible();
+  await expect(page.getByText('Source inspected · benchmark results recorded')).toBeVisible();
+  await expect(page.getByRole('link', { name: /View public repository/ })).toHaveAttribute('href', 'https://github.com/Koushik-Ambadi/testrx_retriever');
 
-  await page.goto('/notes/decision-note');
+  await page.goto('/notes/evidence-boundaries');
   await expect(page.getByText('Source status')).toBeVisible();
-  await expect(page.getByText('Placeholder note only.')).toBeVisible();
+  await expect(page.getByText('Cross-project interpretation')).toBeVisible();
+});
+
+test('professional contact links are active and private fields are absent', async ({ page }) => {
+  await page.goto('/contact');
+  await expect(page.getByRole('link', { name: 'koushikambadi.jobs@gmail.com', exact: true }).first()).toHaveAttribute('href', 'mailto:koushikambadi.jobs@gmail.com');
+  await expect(page.getByRole('link', { name: /github.com\/Koushik-Ambadi/ })).toHaveAttribute('href', 'https://github.com/Koushik-Ambadi');
+
+  const body = await page.locator('body').innerText();
+  expect(body).not.toMatch(/\b(?:5\s*lpa|9\s*lpa|verizon|9393002266)\b/i);
+  expect(body).not.toMatch(/\[(?:Your|Add|Describe|YYYY|00|Primary|Professional|Current|City|Engineering|Domain|Technology)/i);
 });
 
 test('layout does not overflow at the active viewport', async ({ page }) => {

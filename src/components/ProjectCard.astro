@@ -19,7 +19,7 @@ const { project, index } = Astro.props;
     <div class="project-visual" aria-hidden="true">
       <div class="visual-grid"></div>
       <span>{project.data.eyebrow}</span>
-      <strong>{project.data.title.replace(/\[|\]/g, '')}</strong>
+      <strong>{project.data.title}</strong>
     </div>
     <div class="project-card-copy">
       <p class="kicker">{project.data.eyebrow}</p>

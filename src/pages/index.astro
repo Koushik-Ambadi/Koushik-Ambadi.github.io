@@ -22,17 +22,19 @@ const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.dat
 
     <div class="hero-grid">
       <div class="hero-title-wrap">
-        <p class="kicker">Engineer · systems thinker · continual learner</p>
+        <p class="kicker">AI/ML engineer · Data · Automation</p>
         <h1>
-          I turn difficult<br />
-          <span class="highlight">systems</span> into<br />
-          useful outcomes.
+          I build AI<br />
+          <span class="highlight">systems</span> for<br />
+          evidence-backed<br />
+          decisions.
         </h1>
       </div>
       <div class="hero-aside">
-        <div class="portrait-placeholder" role="img" aria-label="Professional portrait placeholder">
-          <span>Portrait</span>
-          <strong>[Add a professional image]</strong>
+        <div class="identity-panel" aria-label="Ambadi Koushik monogram">
+          <span>AK</span>
+          <strong>AI/ML Engineer</strong>
+          <small>Hyderabad · open to relocation</small>
         </div>
         <p>{site.intro}</p>
         <div class="hero-actions">
@@ -55,8 +57,8 @@ const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.dat
   <section class="work-section section-pad" id="selected-work">
     <SectionHeading
       eyebrow="Selected work"
-      title="Systems, decisions, and evidence—not just screenshots."
-      text="Each project page is designed to show context, constraints, engineering choices, outcomes, failures, and what remains unresolved."
+      title="Systems, decisions, and evidence—not just model demos."
+      text="Each case study shows the problem, authority boundary, engineering choice, evidence, and what remains unresolved."
       index="01"
     />
     <div class="project-grid">
@@ -68,8 +70,8 @@ const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.dat
   <section class="method-section section-pad">
     <SectionHeading
       eyebrow="Working method"
-      title="Make the reasoning visible."
-      text="The value is often in the path: how the problem was framed, what evidence changed the plan, and which trade-off survived contact with reality."
+      title="Keep the reasoning visible."
+      text="My strongest recurring pattern is separating source facts, deterministic processing, model assistance, and the final approval or verification step."
       index="02"
     />
     <div class="principles-grid">
@@ -86,8 +88,8 @@ const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.dat
   <section class="notes-section section-pad">
     <SectionHeading
       eyebrow="Field notes"
-      title="Decisions, experiments, and useful unfinished thinking."
-      text="Short records of what was tried, what failed, what changed, and which question is worth carrying forward."
+      title="Decisions, experiments, and useful unfinished work."
+      text="Short records about evaluation boundaries, design patterns, and projects whose lessons mattered even when the implementation stopped."
       index="03"
     />
     <div class="notes-list">
@@ -106,7 +108,7 @@ const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.dat
   <section class="direction-section section-pad">
     <div>
       <p class="kicker">Current direction</p>
-      <h2>Building depth where systems, evidence, and real workflows meet.</h2>
+      <h2>Building depth where AI, evidence, and real workflows meet.</h2>
     </div>
     <ol class="focus-list">
       {site.currentFocus.map((focus, index) => <li><span>0{index + 1}</span>{focus}</li>)}

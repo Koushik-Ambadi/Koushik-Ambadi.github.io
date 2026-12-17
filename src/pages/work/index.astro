@@ -14,8 +14,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   </section>
   <section class="section-pad work-index">
     <div class="filter-row" aria-label="Project index status">
-      <span>Showing {projects.length} placeholder records</span>
-      <span>Replace from approved KB projection</span>
+      <span>Showing {projects.length} evidence-bounded case studies</span>
+      <span>Public work + generalized private systems</span>
     </div>
     <div class="project-grid">
       {projects.map((project, index) => <ProjectCard project={project} index={index} />)}

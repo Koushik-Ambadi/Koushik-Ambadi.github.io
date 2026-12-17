@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "kbRevision": "192b130",
+  "kbRevision": "cfaf7fe",
   "generatedDate": "2026-12-17",
-  "publicationState": "placeholder_preview",
+  "publicationState": "review_required",
   "publicApproval": false,
   "entries": [
     {
-      "id": "profile-placeholder",
+      "id": "professional-profile-2026-12",
       "contentType": "profile",
-      "claimIds": [],
-      "approval": "placeholder_only",
-      "freshness": "Replace after owner interview and approved KB projection",
-      "limitations": "No professional identity detail is approved for publication in this preview."
+      "claimIds": ["PWP-C004", "PWP-C005", "PWP-C006", "PWP-C007", "PWP-C008", "PWP-C009", "PWP-C010", "PWP-C012"],
+      "approval": "review_required",
+      "freshness": "Owner statement and historical resume reviewed 2026-12-17",
+      "limitations": "Employment, education, certification, availability, and personal-project attribution are owner statements pending public release approval."
     },
     {
-      "id": "work-placeholder-set",
+      "id": "selected-project-set-2026-12",
       "contentType": "project",
-      "claimIds": [],
-      "approval": "placeholder_only",
-      "freshness": "Replace after representative-project selection",
-      "limitations": "Project titles, roles, technologies, dates, and outcomes are placeholders."
+      "claimIds": ["TESTRX-C001", "TESTRX-C006", "REVIEW-C001", "REVIEW-C009", "ASSISTANT-C004", "ASSISTANT-C008", "STRUCTURE-C002", "STRUCTURE-C003", "STRUCTURE-C004", "OPPINTEL-C001", "OPPINTEL-C002", "PPT-C001", "PPT-C003"],
+      "approval": "review_required",
+      "freshness": "Selected from KB revision cfaf7fe on 2026-12-17",
+      "limitations": "Technical mechanics are evidence-backed at pinned project revisions; contribution, employer attribution, adoption, production operation, and impact remain bounded separately."
     },
     {
-      "id": "contact-placeholder",
+      "id": "professional-contact-2026-12",
       "contentType": "contact",
-      "claimIds": [],
-      "approval": "placeholder_only",
-      "freshness": "Replace after owner approval",
-      "limitations": "No contact or social destination is active."
+      "claimIds": ["PWP-C009", "PWP-C012"],
+      "approval": "review_required",
+      "freshness": "Owner-edited website input reviewed 2026-12-17",
+      "limitations": "Professional email, GitHub, and LinkedIn only. Phone, compensation, health, and unrelated personal details are excluded."
     }
   ]
 }

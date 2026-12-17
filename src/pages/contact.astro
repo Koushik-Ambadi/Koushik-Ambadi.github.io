@@ -9,8 +9,8 @@ import { site } from '../data/site';
     <h1>Bring the difficult<br /><span class="highlight">part of the problem.</span></h1>
     <div class="contact-grid">
       <div>
-        <p class="lede">[Describe the kinds of roles, collaborations, technical conversations, or project problems you welcome.]</p>
-        <a class="button button-primary disabled-link" href="#" aria-disabled="true">{site.email}</a>
+        <p class="lede">I am open to full-time AI/ML and Data & AI roles, freelance engineering work, and technical conversations around retrieval, automation, developer tools, evaluation, and finance-focused AI systems.</p>
+        <a class="button button-primary" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
       <div class="contact-prompts">
         <p class="kicker">Useful context to include</p>
@@ -23,7 +23,7 @@ import { site } from '../data/site';
     </div>
     <div class="social-grid">
       {site.socials.map((social) => (
-        <a href={social.href} aria-disabled={social.href === '#' ? 'true' : undefined}>
+        <a href={social.href} target={social.href.startsWith('http') ? '_blank' : undefined} rel={social.href.startsWith('http') ? 'noreferrer' : undefined}>
           <span>{social.label}</span><strong>{social.value}</strong><span aria-hidden="true">↗</span>
         </a>
       ))}

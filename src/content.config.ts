@@ -22,6 +22,7 @@ const projects = defineCollection({
     order: z.number().int(),
     tags: z.array(z.string()),
     questions: z.array(z.string()),
+    publicUrl: z.url().optional(),
     evidence
   })
 });

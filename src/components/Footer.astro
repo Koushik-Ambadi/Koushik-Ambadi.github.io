@@ -13,10 +13,10 @@ import { site } from '../data/site';
   <div class="footer-grid">
     <div>
       <a class="brand footer-brand" href="/">
-        <span class="brand-mark" aria-hidden="true">P/</span>
+        <span class="brand-mark" aria-hidden="true">AK</span>
         <span class="brand-name">{site.shortName}</span>
       </a>
-      <p class="footer-note">Evidence-backed work, decisions, experiments, and open questions.</p>
+      <p class="footer-note">Applied AI, engineering automation, and evidence-backed systems.</p>
     </div>
     <div>
       <p class="footer-heading">Navigate</p>
@@ -27,13 +27,13 @@ import { site } from '../data/site';
     <div>
       <p class="footer-heading">Elsewhere</p>
       <ul class="footer-links">
-        {site.socials.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {site.socials.map((item) => <li><a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noreferrer' : undefined}>{item.label}</a></li>)}
       </ul>
     </div>
   </div>
 
   <div class="footer-meta">
     <span>© {new Date().getFullYear()} {site.shortName}</span>
-    <span>Private preview · placeholder content · noindex</span>
+    <span>Private content review · noindex</span>
   </div>
 </footer>

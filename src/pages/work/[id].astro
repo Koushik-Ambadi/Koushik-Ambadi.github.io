@@ -23,7 +23,7 @@ const { Content } = await render(project);
       <h1>{project.data.title}</h1>
       <p class="lede">{project.data.summary}</p>
       <div class="detail-facts">
-        <div><span>Responsibility</span><strong>{project.data.role}</strong></div>
+        <div><span>Engineering focus</span><strong>{project.data.role}</strong></div>
         <div><span>Period</span><strong>{project.data.period}</strong></div>
         <div><span>Evidence</span><strong>{project.data.evidence.sourceLabel}</strong></div>
       </div>
@@ -34,12 +34,13 @@ const { Content } = await render(project);
         <p class="kicker">Evidence boundary</p>
         <p>{project.data.evidence.limitations}</p>
         <ul class="tag-list">{project.data.tags.map((tag) => <li>{tag}</li>)}</ul>
+        {project.data.publicUrl && <a class="text-link detail-source-link" href={project.data.publicUrl} target="_blank" rel="noreferrer">View public repository <span aria-hidden="true">↗</span></a>}
       </aside>
       <div class="prose"><Content /></div>
     </div>
 
     <section class="section-pad open-questions">
-      <p class="kicker">Questions to answer with evidence</p>
+      <p class="kicker">What remains open</p>
       <ol>{project.data.questions.map((question) => <li>{question}</li>)}</ol>
     </section>
   </article>

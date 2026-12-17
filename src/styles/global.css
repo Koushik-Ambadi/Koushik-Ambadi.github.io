@@ -119,13 +119,14 @@
   .hero-title-wrap .kicker { margin-bottom: 1.2rem; }
   .hero-aside { display: grid; gap: 1.5rem; padding-bottom: 1rem; }
   .hero-aside > p { color: var(--ink-soft); font-size: clamp(1rem, 1.45vw, 1.22rem); }
-  .portrait-placeholder { position: relative; min-height: 17rem; display: flex; flex-direction: column; justify-content: flex-end; gap: .45rem; padding: 1.2rem; border: 1px solid var(--line); overflow: hidden; background: var(--paper-raised); }
-  .portrait-placeholder::before, .portrait-placeholder::after { content: ''; position: absolute; border-radius: 50%; }
-  .portrait-placeholder::before { width: 9rem; height: 9rem; top: 2rem; right: 2rem; background: var(--blue); }
-  .portrait-placeholder::after { width: 14rem; height: 11rem; top: 7.5rem; right: -1rem; background: var(--orange); border-radius: 50% 50% 0 0; }
-  .portrait-placeholder span, .portrait-placeholder strong { position: relative; z-index: 1; width: fit-content; padding: .25rem .5rem; background: var(--ink); color: var(--paper); }
-  .portrait-placeholder span { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; }
-  .portrait-placeholder strong { font-size: .85rem; }
+  .identity-panel { position: relative; min-height: 17rem; display: flex; flex-direction: column; justify-content: flex-end; gap: .5rem; padding: 1.2rem; border: 1px solid var(--line); overflow: hidden; background: var(--paper-raised); }
+  .identity-panel::before, .identity-panel::after { content: ''; position: absolute; }
+  .identity-panel::before { width: 11rem; height: 11rem; top: 1.4rem; right: 1.4rem; border-radius: 50%; background: var(--blue); }
+  .identity-panel::after { width: 14rem; height: 8rem; top: 8.2rem; right: -1rem; background: var(--orange); transform: rotate(-8deg); }
+  .identity-panel span, .identity-panel strong, .identity-panel small { position: relative; z-index: 1; width: fit-content; padding: .25rem .5rem; background: var(--ink); color: var(--paper); }
+  .identity-panel span { font-family: Georgia, serif; font-size: 2.5rem; line-height: 1; }
+  .identity-panel strong { font-size: .85rem; }
+  .identity-panel small { font-size: .68rem; color: var(--lime); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
   .button { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3.2rem; padding: .8rem 1.2rem; border: 1px solid var(--ink); font-weight: 750; font-size: .86rem; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
   .button:hover { transform: translateY(-2px); }
@@ -219,6 +220,9 @@
   .timeline-item span { color: var(--blue); font-family: ui-monospace, monospace; font-size: .74rem; }
   .timeline-item h3 { margin-bottom: .8rem; }
   .timeline-item p { color: var(--ink-soft); }
+  .credential-row { display: grid; grid-template-columns: .7fr 1.5fr; gap: 3rem; padding: 2rem 0 0; }
+  .credential-row ul { list-style: none; border-top: 1px solid var(--line); }
+  .credential-row li { padding: .9rem 0; border-bottom: 1px solid var(--line); font-family: Georgia, serif; font-size: clamp(1.1rem, 2vw, 1.55rem); }
   .question-band { display: grid; grid-template-columns: .45fr 1.3fr auto; align-items: end; gap: 2rem; border-top: 1px solid var(--line); background: var(--lime); color: var(--lime-ink); }
   .question-band h2 { font-size: clamp(2rem, 4vw, 4.3rem); }
   .question-band .button-primary { background: var(--lime-ink); color: var(--lime); box-shadow: .35rem .35rem 0 var(--paper); }
@@ -234,6 +238,7 @@
   .detail-layout { display: grid; grid-template-columns: .55fr 1.45fr; align-items: start; gap: clamp(3rem, 9vw, 10rem); }
   .detail-aside { position: sticky; top: 2rem; padding: 1.2rem; border: 1px solid var(--line); background: var(--paper-raised); }
   .detail-aside > p:not(.kicker) { margin-top: .9rem; color: var(--ink-soft); font-size: .85rem; }
+  .detail-source-link { margin-top: 1.5rem; font-size: .82rem; }
   .prose { max-width: 48rem; }
   .prose h2 { margin: 4rem 0 1.2rem; font-size: clamp(2rem, 4vw, 4.2rem); }
   .prose h2:first-child { margin-top: 0; }
@@ -317,6 +322,7 @@
     .note-kind, .note-meta { grid-column: 1; }
     .note-row > span:last-child { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
     .timeline-item { grid-template-columns: 1fr; gap: 1rem; }
+    .credential-row { grid-template-columns: 1fr; gap: 1rem; }
     .detail-facts { grid-template-columns: 1fr; }
     .note-card { grid-template-columns: 2rem 1fr; gap: 1rem; }
     .note-card-meta { grid-column: 2; justify-items: start; grid-template-columns: auto auto 1fr; }
