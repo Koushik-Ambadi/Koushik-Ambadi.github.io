@@ -11,7 +11,7 @@
       "claimIds": ["PWP-C004", "PWP-C005", "PWP-C006", "PWP-C007", "PWP-C008", "PWP-C009", "PWP-C010", "PWP-C012"],
       "approval": "review_required",
       "freshness": "Owner statement and historical resume reviewed 2026-12-17",
-      "limitations": "Employment, education, certification, availability, and personal-project attribution are owner statements pending public release approval."
+      "limitations": "Employment, functional role descriptions, education, availability, and personal-project attribution are owner statements pending public release approval."
     },
     {
       "id": "selected-project-set-2026-12",

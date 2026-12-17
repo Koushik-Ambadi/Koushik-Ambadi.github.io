@@ -31,7 +31,7 @@ The current preview selects a smaller evidence-backed subset: identity/career co
 - `schemas/projection.schema.json` owns manifest shape and publication states.
 - `src/data/projection.json` pins KB revision `cfaf7fe`, records selected claim IDs and preserves owner-statement/project-evidence limitations.
 - `src/content.config.ts` validates project and note frontmatter.
-- `src/data/site.ts` owns the rendered professional identity, career timeline, focus, principles, certifications, social links and proof strip.
+- `src/data/site.ts` owns the rendered professional identity, functional career timeline, focus, principles, social links and proof strip.
 - `docs/owner-input.md` is the owner questionnaire; it is input for review, not automatic publication approval.
 
 The build fails if review-required content claims public approval, lacks claim IDs, includes never-publish compensation claim `PWP-C011`, loses `noindex`, contains a bracketed content placeholder or inactive `#` link, exposes a drive path or prohibited private field, or fails the expected route/document contract.

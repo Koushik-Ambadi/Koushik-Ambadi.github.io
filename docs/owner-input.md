@@ -7,7 +7,7 @@ Fill only what you are comfortable publishing. A blank answer means “omit,” 
 ## Identity and direction
 
 - Display name: Ambadi Koushik
-- Full professional name, if different:
+- Name-order note: use Ambadi Koushik across public professional documents. Koushik is the given name; the GitHub profile currently displays Koushik Ambadi and should be aligned separately.
 - Pronouns, optional: he/him
 - Primary professional title: AI/ML Engineer
 - One-line positioning statement:
@@ -20,6 +20,8 @@ Fill only what you are comfortable publishing. A blank answer means “omit,” 
 - Professional portrait path or approved image source:
 
 ## Career
+
+The employer HR titles are intentionally not used as professional descriptors because they are broad management/billing labels. Public career entries use accurate functional scope such as AI/ML engineering and Data & AI engineering.
 
 For each role you want represented:
 
@@ -71,6 +73,12 @@ Choose three to six projects. For each:
 - Contact form or email link only: either way
 - Accessibility needs or browser/device priorities:
 - Any content you never want published: Personal information outside professional context, including compensation and health details.
+
+## Education and credentials
+
+- Institution: SRM University-AP, Andhra Pradesh
+- Degree: B.Tech in Computer Science and Engineering with AI/ML specialization, graduated 2023
+- Certification treatment: omit older Databricks and AWS certifications from the primary website narrative because recent project evidence is more representative.
 
 ## Approval
 

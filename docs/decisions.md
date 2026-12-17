@@ -15,6 +15,7 @@
 | PWP-D011 | Keep the preview search-blocked and defer canonical URLs, sitemap, structured identity data and external release controls until hosting and approved identity data are selected. | Accepted 2026-12-17 |
 | PWP-D012 | Lead with TestRX, Review Agent and Modular Finance Workbench, then add generalized private-system depth and Opportunity Intelligence; represent incomplete multi-agent work as a learning note. | Accepted for content review 2026-12-17; selection balances evidence strength, distinctiveness and the owner's AI/finance direction |
 | PWP-D013 | Use owner statements for career, education, availability and attribution, while using source-inspected dossiers for technical mechanics. Exclude clients, compensation, phone, health data, proprietary details, unsourced scale and impact. | Accepted 2026-12-17; enforced by projection and build checks |
+| PWP-D014 | Standardize the public identity as Ambadi Koushik, label employer entries by accurate functional scope rather than vague HR titles, use the institution's public brand name “SRM University-AP, Andhra Pradesh,” and omit older certifications from the primary narrative. | Accepted 2026-12-17 from owner clarification and official institution naming |
 
 The detailed rationale and source conversation remain private in `personal_engineering_kb@192b130`, under `corpus/projects/Personal Website Planning/`. Supersede decisions here rather than rewriting history.
 
