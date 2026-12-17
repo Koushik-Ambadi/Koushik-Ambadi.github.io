@@ -14,10 +14,10 @@ Gate 0 verification checks Git state, submodule pin, documentation links and abs
 ## Verified result
 
 - Astro check: 0 errors, 0 warnings and 0 hints.
-- Static build: 11 routes, 79.09 KiB total output; largest asset is 20.12 KiB CSS.
-- Artifact validator: expected routes, preview/noindex guards, projection invariants and document structure passed.
-- Browser suite: 16/16 checks passed across desktop and mobile Chrome.
-- Lighthouse production preview: Performance 100, Accessibility 100, Best Practices 100; FCP 0.8 s, LCP 0.8 s, TBT 30 ms, CLS 0.
+- Static build: 15 routes, 118.46 KiB total output; largest asset is 20.49 KiB CSS.
+- Artifact validator: expected routes, review/noindex guards, JSON Schema and projection invariants, placeholder/inactive-link rejection, prohibited-private-field checks and document structure passed.
+- Browser suite: 18/18 checks passed across desktop and mobile Chrome.
+- Lighthouse production preview: Performance 100, Accessibility 100, Best Practices 100; FCP 0.8 s, LCP 0.9 s, TBT 70 ms, CLS 0.
 - Dependency audit: 0 known vulnerabilities at moderate or higher severity.
 
 These are local measurements, not guarantees of field performance. Production scores must be repeated against the chosen host, network conditions and approved content/media.

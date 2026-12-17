@@ -13,6 +13,8 @@
 | PWP-D009 | Use Astro 7.5.2 with a project-local Node 22.23.4 development runtime and patched `css-what` 8.1.0 override; do not modify the machine-wide Node installation. | Accepted and verified 2026-12-17: build and dependency audit pass |
 | PWP-D010 | Implement the visual and route foundation using explicit bracketed placeholders and a non-public projection rather than waiting for career facts or importing private KB prose. | Accepted 2026-12-17; enables design review without weakening publication controls |
 | PWP-D011 | Keep the preview search-blocked and defer canonical URLs, sitemap, structured identity data and external release controls until hosting and approved identity data are selected. | Accepted 2026-12-17 |
+| PWP-D012 | Lead with TestRX, Review Agent and Modular Finance Workbench, then add generalized private-system depth and Opportunity Intelligence; represent incomplete multi-agent work as a learning note. | Accepted for content review 2026-12-17; selection balances evidence strength, distinctiveness and the owner's AI/finance direction |
+| PWP-D013 | Use owner statements for career, education, availability and attribution, while using source-inspected dossiers for technical mechanics. Exclude clients, compensation, phone, health data, proprietary details, unsourced scale and impact. | Accepted 2026-12-17; enforced by projection and build checks |
 
 The detailed rationale and source conversation remain private in `personal_engineering_kb@192b130`, under `corpus/projects/Personal Website Planning/`. Supersede decisions here rather than rewriting history.
 

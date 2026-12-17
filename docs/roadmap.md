@@ -15,6 +15,8 @@
 - [x] Define and validate a versioned projection-manifest schema.
 - [ ] Define the website material-change/significance threshold.
 - [x] Add preview guards for approval state, claim IDs, limitations, local paths and search indexing.
+- [x] Create a review-required projection with owner profile claims and representative project evidence.
+- [x] Replace every rendered identity, career, project, note and contact placeholder.
 - [ ] Add approved-content fixtures for provenance and claim-strength preservation when real claims are selected.
 
 ## Gate 2 — Static foundation
@@ -24,6 +26,7 @@
 - [x] Implement layouts, routing and private-preview metadata.
 - [x] Add accessibility, content-contract, build and responsive-browser tests.
 - [x] Measure the production build locally for rendering, asset size and Lighthouse quality.
+- [x] Re-run accessibility, privacy, contact-link and responsive checks against the populated content.
 - [ ] Add sitemap, canonical URL, structured identity data and external-link validation after the host and approved identity are known.
 - [ ] Revalidate GitHub Pages, Actions and domain/DNS assumptions when hosting begins.
 

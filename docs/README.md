@@ -1,6 +1,6 @@
 # Documentation index
 
-Status: local static-preview implementation baseline, 2026-12-17.
+Status: evidence-backed content-preview baseline, 2026-12-17.
 
 ## Shared skills adoption
 
@@ -19,7 +19,7 @@ Status: local static-preview implementation baseline, 2026-12-17.
 | What enters, is filtered and is emitted? | [`architecture.md`](architecture.md) |
 | What may cross the public boundary? | [`publication-policy.md`](publication-policy.md) |
 | What content depth and structure are allowed? | [`content-contract.md`](content-contract.md) |
-| What professional information is still needed? | [`owner-input.md`](owner-input.md) |
+| Which owner inputs informed the preview? | [`owner-input.md`](owner-input.md) |
 | Why were material choices made? | [`decisions.md`](decisions.md) |
 | What is next and what is complete? | [`roadmap.md`](roadmap.md) and [`history/milestones.md`](history/milestones.md) |
 | What is unverified, blocked or defective? | [`known-issues.md`](known-issues.md) |
@@ -27,5 +27,5 @@ Status: local static-preview implementation baseline, 2026-12-17.
 | What durable local rules apply? | [`project-rules.md`](project-rules.md) |
 | What happened today? | [`history/daily/2026-12-17.md`](history/daily/2026-12-17.md) |
 
-The placeholder projection manifest now owns its KB revision and explicit non-public state. A future approved projection must add allowlisted claim IDs, evidence/approval state, freshness and exclusions before publication.
+The review-required projection manifest now owns its KB revision, selected claim IDs, limitations, freshness and explicit non-public state. Owner approval is required before its state can change to `approved_public`.
 

@@ -1,6 +1,6 @@
 # Architecture
 
-Status: static rendering and placeholder projection implemented locally; approved KB projection and release layers remain deferred.
+Status: static rendering and evidence-backed review projection implemented locally; public approval and release layers remain deferred.
 
 ## Authority flow
 
@@ -27,15 +27,15 @@ The KB owns whether a statement is supported. This repository owns whether an ap
 
 ## Implemented components
 
-1. `schemas/projection.schema.json` defines the versioned boundary; `src/data/projection.json` is explicitly `placeholder_preview`, has no claim IDs and denies public approval.
-2. `src/data/site.ts` and Astro content collections hold replaceable identity, project and note placeholders without importing private KB text.
-3. Astro 7 statically renders the Home, About, Work, Notes, Contact and 404 route families into eleven HTML files.
-4. The build validator checks route presence, preview/noindex guards, projection invariants, document structure and local-path leakage. Playwright and axe verify semantic rendering, navigation, theme persistence, accessibility and viewport overflow on desktop and mobile Chrome.
+1. `schemas/projection.schema.json` defines the versioned boundary; `src/data/projection.json` pins KB revision `cfaf7fe`, cites selected claim IDs, is explicitly `review_required`, excludes never-publish claim `PWP-C011`, and denies public approval.
+2. `src/data/site.ts` holds owner-supplied identity, career, education, certification, availability and contact content. Astro collections hold six evidence-bounded project studies and three technical notes derived from named KB records without copying raw corpus payloads.
+3. Astro 7 statically renders the Home, About, Work, Notes, Contact and 404 route families into fifteen HTML files.
+4. The build validator checks route presence, preview/noindex guards, schema/projection invariants, unresolved placeholders, inactive links, prohibited private fields, document structure and local-path leakage. Playwright and axe verify semantic rendering, contact destinations, privacy exclusions, navigation, theme persistence, accessibility and viewport overflow on desktop and mobile Chrome.
 5. Static CSS provides the responsive editorial presentation; the only client script initializes and persists the color theme.
 
 ## Deferred release components
 
-- approved projection intake with real claim IDs, provenance and public approval;
+- owner approval of the current review-required projection;
 - canonical production URL, sitemap and structured identity data;
 - external-link and production metadata validation;
 - CI, hosting, domain/DNS, analytics, human publication review and rollback automation.

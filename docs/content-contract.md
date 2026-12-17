@@ -1,6 +1,6 @@
 # Content contract
 
-Status: placeholder-preview contract and machine-readable schema implemented; real professional content remains unapproved.
+Status: review-required professional and project projection implemented; public release remains unapproved.
 
 ## Audience and purpose
 
@@ -24,17 +24,25 @@ Every material content item must carry or resolve to:
 
 Identity/current focus, representative projects, experience, decisions/trade-offs, problem/solution and failure records, technology/concept maps, domain/workflow insights, experiments, technical notes, goals/current questions and approved contact/profile links.
 
-The first release must select a smaller evidence-backed subset. A content family with no approved evidence remains absent rather than filled by generated copy. Until that selection exists, the local preview uses visibly bracketed placeholders and a manifest with `publicApproval: false`.
+The current preview selects a smaller evidence-backed subset: identity/career context, six representative projects, three technical notes and professional contact destinations. A content family with no usable evidence remains absent rather than filled by generated copy. The manifest remains `publicApproval: false` until owner review.
 
 ## Implemented preview model
 
 - `schemas/projection.schema.json` owns manifest shape and publication states.
-- `src/data/projection.json` pins KB revision `192b130` and records why identity, work and contact entries remain placeholders.
+- `src/data/projection.json` pins KB revision `cfaf7fe`, records selected claim IDs and preserves owner-statement/project-evidence limitations.
 - `src/content.config.ts` validates project and note frontmatter.
-- `src/data/site.ts` owns identity, focus, principle, social and proof-strip placeholders.
+- `src/data/site.ts` owns the rendered professional identity, career timeline, focus, principles, certifications, social links and proof strip.
 - `docs/owner-input.md` is the owner questionnaire; it is input for review, not automatic publication approval.
 
-The build fails if the preview claims public approval, contains claim IDs, omits preview limitations, loses `noindex`, exposes a drive path, or fails the expected route/document contract.
+The build fails if review-required content claims public approval, lacks claim IDs, includes never-publish compensation claim `PWP-C011`, loses `noindex`, contains a bracketed content placeholder or inactive `#` link, exposes a drive path or prohibited private field, or fails the expected route/document contract.
+
+## Current selection rationale
+
+- TestRX, Review Agent and Modular Finance Workbench lead because they provide distinct, public, source-inspected evidence across retrieval, developer tooling and finance/analytics.
+- PersonalAssistant and presentation automation show deeper private-system architecture through generalized descriptions with strict data boundaries.
+- Opportunity Intelligence adds applied web extraction and semantic ranking without overstating live collection quality.
+- Employment pages use owner-stated dates and scope while excluding client identity, compensation, proprietary details, scale and unsupported outcomes.
+- The unfinished multi-agent project appears as a learning note, not a completed case study.
 
 ## Transformation rules
 
