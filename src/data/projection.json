@@ -11,33 +11,39 @@
       "claimIds": ["PWP-C004", "PWP-C005", "PWP-C006", "PWP-C008", "PWP-C009", "PWP-C010", "PWP-C012", "PWP-C015"],
       "approval": "approved_public",
       "freshness": "Owner statement and historical resume reviewed 2026-12-17",
-      "limitations": "Employment, functional role descriptions, education, availability, and personal-project attribution are owner statements pending public release approval."
+      "limitations": "Employment, functional role descriptions, education, availability, and personal-project attribution are owner statements approved for public baseline; credential URLs and HR title wording (PWP-I010) and resume download (PWP-I011) remain omitted."
     },
     {
       "id": "selected-project-set-2026-12",
       "contentType": "project",
       "claimIds": [
         "TESTRX-C001", "TESTRX-C002", "TESTRX-C003", "TESTRX-C004", "TESTRX-C006",
+        "TESTRX_PROD-C001", "TESTRX_PROD-C002", "TESTRX_PROD-C003", "TESTRX_PROD-C004",
         "REVIEW-C001", "REVIEW-C008", "REVIEW-C009",
         "ASSISTANT-C004", "ASSISTANT-C007", "ASSISTANT-C008", "ASSISTANT-LOCAL-C001",
         "STRUCTURE-C002", "STRUCTURE-C003", "STRUCTURE-C004",
         "OPPINTEL-C001", "OPPINTEL-C002",
-        "PPT-C001", "PPT-C002", "PPT-C003"
+        "PPT-C001", "PPT-C002", "PPT-C003",
+        "HARNESS-C001",
+        "IPO-C001", "IPO-C002", "IPO-C003"
       ],
       "approval": "approved_public",
       "freshness": "Selected from KB revision b935011 on 2026-12-17",
-      "limitations": "Technical mechanics are evidence-backed at pinned project revisions; contribution, employer attribution, adoption, production operation, and impact remain bounded separately."
+      "limitations": "Technical mechanics are evidence-backed at pinned project revisions; private repositories (including personal-assistant, auto_ppt_generator, and ipo-alerts) are generalized without inaccessible links or secrets, and adoption, production operation, and impact remain bounded separately."
     },
     {
       "id": "engineering-notes-2026-12",
       "contentType": "note",
       "claimIds": [
         "TESTRX-C001", "TESTRX-C002", "TESTRX-C003", "TESTRX-C004", "TESTRX-C006",
-        "REVIEW-C001", "ASSISTANT-C004", "MULTIAGENT-C001"
+        "TESTRX_PROD-C003", "TESTRX_PROD-C004",
+        "REVIEW-C001", "ASSISTANT-C004", "MULTIAGENT-C001",
+        "FINETUNE-C001", "FINETUNE-C002", "FINETUNE-C003",
+        "MAINTENANCE-C001", "QUANT-C001"
       ],
       "approval": "approved_public",
       "freshness": "Selected from KB revision b935011 on 2026-12-17",
-      "limitations": "Cross-project interpretations and recorded benchmark comparisons remain bounded by their underlying evaluation datasets and unfinished-system boundaries."
+      "limitations": "Cross-project interpretations, fine-tuning masking diagnostics, synthetic defect checks, and benchmark comparisons remain bounded by their underlying evaluation datasets, synthetic fixtures, and unverified training or production outcomes."
     },
     {
       "id": "professional-contact-2026-12",
@@ -45,7 +51,7 @@
       "claimIds": ["PWP-C009", "PWP-C012"],
       "approval": "approved_public",
       "freshness": "Owner-edited website input reviewed 2026-12-17",
-      "limitations": "Professional email, GitHub, and LinkedIn only. Phone, compensation, health, and unrelated personal details are excluded."
+      "limitations": "Professional email, GitHub, and LinkedIn only. Phone, compensation, health, resume download (PWP-I011), credential URLs (PWP-I010), and unrelated personal details are excluded."
     }
   ]
 }
