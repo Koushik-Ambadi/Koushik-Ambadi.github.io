@@ -24,7 +24,7 @@ test('primary navigation and theme preference work', async ({ page }) => {
   await expect(page).toHaveURL(/\/work$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Selected work');
 
-  await page.getByRole('button', { name: 'Switch color theme' }).click();
+  await page.getByRole('button', { name: /Switch .* theme/i }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

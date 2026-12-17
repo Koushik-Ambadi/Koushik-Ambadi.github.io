@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import projection from '../data/projection.json';
 import '../styles/global.css';
 
 interface Props {
@@ -12,6 +13,9 @@ interface Props {
 
 const { title, description, pageClass = '' } = Astro.props;
 const fullTitle = title === 'Home' ? `${site.owner} — AI/ML Engineer` : `${title} — ${site.owner}`;
+const isPublicApproved = projection.publicApproval === true && projection.publicationState === 'approved_public';
+const robotsContent = isPublicApproved ? 'index, follow' : 'noindex, nofollow, noarchive';
+const canonicalUrl = isPublicApproved && Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
 ---
 
 <!doctype html>
@@ -20,16 +24,21 @@ const fullTitle = title === 'Home' ? `${site.owner} — AI/ML Engineer` : `${tit
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow, noarchive" />
-    <meta name="theme-color" content="#f3efe6" />
+    <meta name="robots" content={robotsContent} />
+    <meta name="theme-color" content="#f2efe6" />
     <meta name="generator" content={Astro.generator} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
     <script is:inline>
       (() => {
         try {
           const saved = localStorage.getItem('personal-site-theme');
-          if (saved) document.documentElement.dataset.theme = saved;
+          const preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          const theme = saved === 'dark' || saved === 'light' ? saved : preferred;
+          document.documentElement.dataset.theme = theme;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#141713' : '#f2efe6');
         } catch {}
       })();
     </script>

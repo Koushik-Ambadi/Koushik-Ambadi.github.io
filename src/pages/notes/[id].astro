@@ -15,6 +15,7 @@ const { Content } = await render(note);
 <BaseLayout title={note.data.title} description={note.data.description} pageClass="detail-page">
   <article>
     <header class="detail-hero note-detail-hero section-pad">
+      <a class="detail-back" href="/notes"><span aria-hidden="true">←</span> All notes</a>
       <div class="detail-meta"><span>{note.data.kind}</span><span>{note.data.dateLabel} · {note.data.readTime}</span></div>
       <h1>{note.data.title}</h1>
       <p class="lede">{note.data.description}</p>

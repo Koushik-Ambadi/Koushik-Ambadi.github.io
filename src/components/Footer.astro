@@ -1,6 +1,9 @@
 ---
 import { navigation } from '../data/navigation';
 import { site } from '../data/site';
+import projection from '../data/projection.json';
+
+const isPublicApproved = projection.publicApproval === true && projection.publicationState === 'approved_public';
 ---
 
 <footer class="site-footer">
@@ -34,6 +37,6 @@ import { site } from '../data/site';
 
   <div class="footer-meta">
     <span>© {new Date().getFullYear()} {site.shortName}</span>
-    <span>Private content review · noindex</span>
+    <span>{isPublicApproved ? `Public edition · KB ${projection.kbRevision}` : 'Private content review · noindex'}</span>
   </div>
 </footer>

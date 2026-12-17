@@ -16,6 +16,7 @@ const { Content } = await render(project);
 <BaseLayout title={project.data.title} description={project.data.summary} pageClass="detail-page">
   <article>
     <header class="detail-hero section-pad">
+      <a class="detail-back" href="/work"><span aria-hidden="true">←</span> All work</a>
       <div class="detail-meta">
         <span>{project.data.eyebrow}</span>
         <StatusPill label={project.data.status} tone="lime" />

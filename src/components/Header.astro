@@ -34,17 +34,22 @@ const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.st
   (() => {
     const root = document.documentElement;
     const toggle = document.querySelector('[data-theme-toggle]');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
     const storageKey = 'personal-site-theme';
-    const saved = localStorage.getItem(storageKey);
-    const preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const initial = saved || preferred;
-    root.dataset.theme = initial;
+
+    const applyTheme = (theme) => {
+      root.dataset.theme = theme;
+      if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#141713' : '#f2efe6');
+      if (toggle) toggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
+    };
+
+    const current = root.dataset.theme === 'dark' ? 'dark' : 'light';
+    applyTheme(current);
 
     toggle?.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
       localStorage.setItem(storageKey, next);
-      toggle.setAttribute('aria-label', `Switch to ${next === 'dark' ? 'light' : 'dark'} theme`);
+      applyTheme(next);
     });
   })();
 </script>

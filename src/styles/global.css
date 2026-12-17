@@ -165,6 +165,12 @@
   .project-card:nth-child(2) .project-visual::after { border-radius: 0; transform: rotate(18deg); border-color: var(--paper); }
   .project-card:nth-child(3) .project-visual { background: var(--orange); color: #19120f; }
   .project-card:nth-child(3) .project-visual::after { border-color: #19120f; width: 13rem; height: 5rem; border-radius: 0; transform: rotate(-10deg); }
+  .project-card:nth-child(4) .project-visual { background: #1e2a23; color: #f2efe6; }
+  .project-card:nth-child(4) .project-visual::after { border-color: var(--lime); width: 7rem; height: 7rem; border-radius: 0; transform: rotate(45deg); right: 1rem; }
+  .project-card:nth-child(5) .project-visual { background: #262338; color: #f2efe6; }
+  .project-card:nth-child(5) .project-visual::after { border-color: var(--orange); width: 11rem; height: 11rem; border-radius: 50%; right: -3.5rem; top: -2.5rem; }
+  .project-card:nth-child(6) .project-visual { background: #2a241d; color: #f2efe6; }
+  .project-card:nth-child(6) .project-visual::after { border-color: var(--blue); width: 12rem; height: 4.5rem; border-radius: 99px; transform: rotate(12deg); }
   .visual-grid { position: absolute; inset: 0; opacity: .16; background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px); background-size: 2rem 2rem; }
   .project-visual span, .project-visual strong { position: relative; z-index: 1; }
   .project-visual span { font-size: .65rem; text-transform: uppercase; letter-spacing: .1em; }
@@ -229,6 +235,8 @@
   .filter-row { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; padding-bottom: .8rem; border-bottom: 1px solid var(--line); color: var(--ink-soft); font-size: .73rem; text-transform: uppercase; letter-spacing: .08em; }
 
   .detail-hero { padding-bottom: clamp(4rem, 7vw, 7rem); border-bottom: 1px solid var(--line); }
+  .detail-back { display: inline-flex; align-items: center; gap: .45rem; margin-bottom: 1.5rem; color: var(--ink-soft); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+  .detail-back:hover { color: var(--blue); }
   .detail-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--ink-soft); font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; }
   .detail-hero h1 { max-width: 11ch; margin: 2rem 0; }
   .detail-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 3rem; border: 1px solid var(--line); background: var(--line); }
