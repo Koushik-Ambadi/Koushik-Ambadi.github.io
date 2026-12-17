@@ -1,4 +1,4 @@
-import { readFile, stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 
@@ -16,9 +16,14 @@ const expectedRoutes = [
   'work/personal-assistant.html',
   'work/opportunity-intelligence.html',
   'work/auto-ppt.html',
+  'work/ai-server-harness.html',
+  'work/testrx-production.html',
+  'work/ipo-alerts.html',
   'notes/evidence-boundaries.html',
   'notes/retrieval-metrics.html',
-  'notes/unfinished-multi-agent-system.html'
+  'notes/unfinished-multi-agent-system.html',
+  'notes/llm-loss-masking-debug.html',
+  'notes/synthetic-fixture-defect-catching.html'
 ];
 
 const failures = [];
@@ -37,22 +42,38 @@ for (const route of expectedRoutes) {
   }
 }
 
-const structuredDataRoutes = new Set([
-  'index.html',
-  'about.html',
-  'work.html',
-  'notes.html',
-  'contact.html',
-  'work/testrx-retriever.html',
-  'work/review-agent.html',
-  'work/modular-finance-workbench.html',
-  'work/personal-assistant.html',
-  'work/opportunity-intelligence.html',
-  'work/auto-ppt.html',
-  'notes/evidence-boundaries.html',
-  'notes/retrieval-metrics.html',
-  'notes/unfinished-multi-agent-system.html'
-]);
+const structuredDataRoutes = new Set(expectedRoutes.filter((route) => route !== '404.html'));
+
+async function collectJsAssetSizes(dirUrl, prefix = '') {
+  const sizes = new Map();
+  let entries = [];
+  try {
+    entries = await readdir(dirUrl, { withFileTypes: true });
+  } catch {
+    return sizes;
+  }
+  for (const entry of entries) {
+    const nextPath = `${prefix}${entry.name}`;
+    const childUrl = new URL(entry.isDirectory() ? `${entry.name}/` : entry.name, dirUrl);
+    if (entry.isDirectory()) {
+      for (const [k, v] of await collectJsAssetSizes(childUrl, `${nextPath}/`)) {
+        sizes.set(k, v);
+      }
+    } else if (entry.name.endsWith('.js')) {
+      const info = await stat(childUrl);
+      sizes.set(`/${nextPath}`, info.size);
+    }
+  }
+  return sizes;
+}
+
+const jsAssets = await collectJsAssetSizes(dist);
+const totalEmittedJsBytes = Array.from(jsAssets.values()).reduce((sum, size) => sum + size, 0);
+if (totalEmittedJsBytes >= 3072) {
+  failures.push(`client JS budget: bundled JS exceeds 3 KB limit (${totalEmittedJsBytes} bytes)`);
+}
+
+let filterScriptFound = totalEmittedJsBytes > 0;
 
 for (const [route, html] of htmlByRoute) {
   const h1Count = (html.match(/<h1(?:\s|>)/g) || []).length;
@@ -93,6 +114,31 @@ for (const [route, html] of htmlByRoute) {
       }
     }
   }
+
+  let routeClientJsBytes = 0;
+  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    const attrs = match[1] ?? '';
+    const body = match[2] ?? '';
+    if (/type=["']application\/ld\+json["']/.test(attrs)) continue;
+    const srcMatch = attrs.match(/\bsrc=["']([^"']+)["']/);
+    if (srcMatch) {
+      const srcPath = srcMatch[1];
+      if (jsAssets.has(srcPath)) routeClientJsBytes += jsAssets.get(srcPath);
+    } else {
+      const inlineBytes = Buffer.byteLength(body, 'utf8');
+      routeClientJsBytes += inlineBytes;
+      if (/type=["']module["']/.test(attrs) && (route === 'work.html' || route === 'notes.html')) {
+        filterScriptFound = true;
+        if (inlineBytes >= 3072) {
+          failures.push(`${route}: filter module exceeds 3 KB limit (${inlineBytes} bytes)`);
+        }
+      }
+    }
+  }
+  if (routeClientJsBytes >= 5120) {
+    failures.push(`${route}: total client JS exceeds 5 KB limit (${routeClientJsBytes} bytes)`);
+  }
+
   if (!html.includes('class="skip-link"')) failures.push(`${route}: skip link missing`);
   if (/([A-Z]:\\|file:\/\/)/.test(html)) failures.push(`${route}: contains a private machine path`);
   if (/\[(?:Your|Add|Describe|YYYY|00|Primary|Professional|Current|City|Engineering|Domain|Technology)/i.test(html)) {
@@ -100,6 +146,21 @@ for (const [route, html] of htmlByRoute) {
   }
   if (/href=["']#["']/.test(html)) failures.push(`${route}: contains an inactive placeholder link`);
   if (/\b(?:5\s*lpa|9\s*lpa|verizon|9393002266)\b/i.test(html)) failures.push(`${route}: contains prohibited private profile data`);
+  if (/github\.com\/Koushik-Ambadi\/(?:ipo-alerts|llm-finetuning|predictive-Network-Maintenance|QuantPortfolioAnalytics|personal-assistant|auto_ppt_generator)/i.test(html)) {
+    failures.push(`${route}: exposes a private repository link`);
+  }
+}
+
+const workHtml = htmlByRoute.get('work.html') ?? '';
+if (!workHtml.includes('data-filter-root') || !workHtml.includes('data-status=') || !workHtml.includes('data-tags=')) {
+  failures.push('work.html: missing progressive-enhancement filter attributes');
+}
+const notesHtml = htmlByRoute.get('notes.html') ?? '';
+if (!notesHtml.includes('data-filter-root') || !notesHtml.includes('data-kind=') || !notesHtml.includes('data-tags=')) {
+  failures.push('notes.html: missing progressive-enhancement filter attributes');
+}
+if (!filterScriptFound) {
+  failures.push('client JS budget: expected compiled progressive-enhancement filter script on work/notes');
 }
 
 for (const endpoint of ['sitemap.xml', 'rss.xml', 'llms.txt', 'og-image.png']) {
@@ -117,7 +178,16 @@ if (isPublicApproved) {
   if (!sitemap.includes('<urlset') || !sitemap.includes('<lastmod>')) {
     failures.push('sitemap.xml: missing urlset or lastmod');
   }
-  for (const expectedPath of ['https://koushik-ambadi.github.io/', 'https://koushik-ambadi.github.io/work/testrx-retriever', 'https://koushik-ambadi.github.io/notes/evidence-boundaries']) {
+  for (const expectedPath of [
+    'https://koushik-ambadi.github.io/',
+    'https://koushik-ambadi.github.io/work/testrx-retriever',
+    'https://koushik-ambadi.github.io/work/ai-server-harness',
+    'https://koushik-ambadi.github.io/work/testrx-production',
+    'https://koushik-ambadi.github.io/work/ipo-alerts',
+    'https://koushik-ambadi.github.io/notes/evidence-boundaries',
+    'https://koushik-ambadi.github.io/notes/llm-loss-masking-debug',
+    'https://koushik-ambadi.github.io/notes/synthetic-fixture-defect-catching'
+  ]) {
     if (!sitemap.includes(`<loc>${expectedPath}</loc>`)) {
       failures.push(`sitemap.xml: missing <loc>${expectedPath}</loc>`);
     }
@@ -128,18 +198,31 @@ if (isPublicApproved) {
   if (!rss.includes('<rss version="2.0"') || !rss.includes('<item>')) {
     failures.push('rss.xml: missing RSS 2.0 channel or items');
   }
-  if (!rss.includes('https://koushik-ambadi.github.io/notes/evidence-boundaries')) {
-    failures.push('rss.xml: missing expected note item');
+  for (const expectedNote of [
+    'https://koushik-ambadi.github.io/notes/evidence-boundaries',
+    'https://koushik-ambadi.github.io/notes/llm-loss-masking-debug',
+    'https://koushik-ambadi.github.io/notes/synthetic-fixture-defect-catching'
+  ]) {
+    if (!rss.includes(expectedNote)) {
+      failures.push(`rss.xml: missing expected note item ${expectedNote}`);
+    }
   }
 
   const llms = await readFile(new URL('llms.txt', dist), 'utf8').catch(() => '');
-  if (
-    !llms.includes('# Ambadi Koushik') ||
-    !llms.includes('## Capabilities & Technical Stack') ||
-    !llms.includes('## Engagement & Collaboration Scope') ||
-    !llms.includes('https://koushik-ambadi.github.io/work/testrx-retriever')
-  ) {
-    failures.push('llms.txt: missing identity header, stack/engagement sections, or project citation links');
+  for (const requiredText of [
+    '# Ambadi Koushik',
+    '## Capabilities & Technical Stack',
+    '## Engagement & Collaboration Scope',
+    'https://koushik-ambadi.github.io/work/testrx-retriever',
+    'https://koushik-ambadi.github.io/work/ai-server-harness',
+    'https://koushik-ambadi.github.io/work/testrx-production',
+    'https://koushik-ambadi.github.io/work/ipo-alerts',
+    'https://koushik-ambadi.github.io/notes/llm-loss-masking-debug',
+    'https://koushik-ambadi.github.io/notes/synthetic-fixture-defect-catching'
+  ]) {
+    if (!llms.includes(requiredText)) {
+      failures.push(`llms.txt: missing ${requiredText}`);
+    }
   }
 }
 
@@ -169,6 +252,7 @@ if (projection.publicationState === 'placeholder_preview' && projection.publicAp
 if (projection.publicationState === 'review_required' && projection.publicApproval !== false) {
   failures.push('projection: review-required content cannot be publicly approved');
 }
+const registeredClaimIds = new Set();
 for (const entry of projection.entries ?? []) {
   if (entry.approval === 'placeholder_only' && entry.claimIds?.length) {
     failures.push(`projection: placeholder entry ${entry.id} must not cite claim IDs`);
@@ -177,6 +261,26 @@ for (const entry of projection.entries ?? []) {
     failures.push(`projection: review-required entry ${entry.id} must cite claim IDs`);
   }
   if (entry.claimIds?.includes('PWP-C011')) failures.push(`projection: ${entry.id} includes never-publish compensation claim PWP-C011`);
+  for (const cid of entry.claimIds ?? []) registeredClaimIds.add(cid);
+}
+for (const requiredClaimId of [
+  'HARNESS-C001',
+  'TESTRX_PROD-C001',
+  'TESTRX_PROD-C002',
+  'TESTRX_PROD-C003',
+  'TESTRX_PROD-C004',
+  'IPO-C001',
+  'IPO-C002',
+  'IPO-C003',
+  'FINETUNE-C001',
+  'FINETUNE-C002',
+  'FINETUNE-C003',
+  'MAINTENANCE-C001',
+  'QUANT-C001'
+]) {
+  if (!registeredClaimIds.has(requiredClaimId)) {
+    failures.push(`projection: missing expected claim ID ${requiredClaimId}`);
+  }
 }
 
 if (failures.length) {
@@ -184,4 +288,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`Build validation passed: ${expectedRoutes.length} routes, preview guards, projection invariants, and basic document structure.`);
+console.log(`Build validation passed: ${expectedRoutes.length} routes, ${totalEmittedJsBytes}B bundled JS, projection invariants, and basic document structure.`);
