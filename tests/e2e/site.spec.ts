@@ -59,3 +59,52 @@ test('layout does not overflow at the active viewport', async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test('SEO metadata, structured data, and discovery endpoints are valid', async ({ page, request }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Ambadi Koushik/);
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
+
+  if (isPublicApproved) {
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://koushik-ambadi.github.io/');
+    const homeLdRaw = await page.locator('script[type="application/ld+json"]').textContent();
+    const homeLd = JSON.parse(homeLdRaw ?? '{}');
+    expect(homeLd['@context']).toBe('https://schema.org');
+    expect(homeLd['@graph'].map((item: { '@type': string }) => item['@type'])).toEqual(expect.arrayContaining(['Person', 'WebSite']));
+  }
+
+  await page.goto('/work/testrx-retriever');
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
+  await expect(page.getByText('Cite / Reference')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy citation' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /View public repository/ })).toHaveAttribute('data-track', 'outbound-project-repo');
+
+  if (isPublicApproved) {
+    const workLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}');
+    expect(workLd['@graph'].map((item: { '@type': string }) => item['@type'])).toEqual(
+      expect.arrayContaining(['SoftwareSourceCode', 'BreadcrumbList'])
+    );
+  }
+
+  await page.goto('/notes/evidence-boundaries');
+  await expect(page.getByText('Cite / Reference')).toBeVisible();
+  if (isPublicApproved) {
+    const noteLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}');
+    expect(noteLd['@graph'].map((item: { '@type': string }) => item['@type'])).toEqual(
+      expect.arrayContaining(['TechArticle', 'BreadcrumbList'])
+    );
+  }
+
+  const sitemapRes = await request.get('/sitemap.xml');
+  expect(sitemapRes.status()).toBe(200);
+  expect(await sitemapRes.text()).toContain('<urlset');
+
+  const rssRes = await request.get('/rss.xml');
+  expect(rssRes.status()).toBe(200);
+  expect(await rssRes.text()).toContain('<rss version="2.0"');
+
+  const llmsRes = await request.get('/llms.txt');
+  expect(llmsRes.status()).toBe(200);
+  expect(await llmsRes.text()).toContain('# Ambadi Koushik');
+});

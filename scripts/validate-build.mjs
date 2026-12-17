@@ -37,16 +37,58 @@ for (const route of expectedRoutes) {
   }
 }
 
+const structuredDataRoutes = new Set([
+  'index.html',
+  'about.html',
+  'work/testrx-retriever.html',
+  'work/review-agent.html',
+  'work/modular-finance-workbench.html',
+  'work/personal-assistant.html',
+  'work/opportunity-intelligence.html',
+  'work/auto-ppt.html',
+  'notes/evidence-boundaries.html',
+  'notes/retrieval-metrics.html',
+  'notes/unfinished-multi-agent-system.html'
+]);
+
 for (const [route, html] of htmlByRoute) {
   const h1Count = (html.match(/<h1(?:\s|>)/g) || []).length;
   if (h1Count !== 1) failures.push(`${route}: expected exactly one h1, found ${h1Count}`);
   if (!html.includes('<html lang="en"')) failures.push(`${route}: missing document language`);
   if (!html.includes('name="viewport"')) failures.push(`${route}: missing viewport metadata`);
-  if (isPublicApproved) {
+  const allowIndex = isPublicApproved && route !== '404.html';
+  if (allowIndex) {
     if (!html.includes('content="index, follow"')) failures.push(`${route}: public robots meta missing`);
     if (html.includes('noindex')) failures.push(`${route}: approved public build must not emit noindex`);
+    if (!/<link rel="canonical" href="https:\/\/koushik-ambadi\.github\.io\/[^"]*">/.test(html)) {
+      failures.push(`${route}: missing canonical URL`);
+    }
+    if (/rel="canonical" href="[^"]*\.html"/.test(html)) {
+      failures.push(`${route}: canonical URL must not end with .html`);
+    }
   } else {
     if (!html.includes('noindex, nofollow, noarchive')) failures.push(`${route}: preview robots guard missing`);
+  }
+  for (const prop of ['og:title', 'og:description', 'og:type', 'og:url', 'og:site_name']) {
+    if (!html.includes(`property="${prop}"`)) failures.push(`${route}: missing ${prop} meta tag`);
+  }
+  for (const name of ['twitter:card', 'twitter:title', 'twitter:description']) {
+    if (!html.includes(`name="${name}"`)) failures.push(`${route}: missing ${name} meta tag`);
+  }
+  if (allowIndex && structuredDataRoutes.has(route)) {
+    const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!ldMatch) {
+      failures.push(`${route}: missing JSON-LD structured data`);
+    } else {
+      try {
+        const parsed = JSON.parse(ldMatch[1]);
+        if (parsed['@context'] !== 'https://schema.org') {
+          failures.push(`${route}: JSON-LD missing schema.org @context`);
+        }
+      } catch (err) {
+        failures.push(`${route}: invalid JSON-LD (${err.message})`);
+      }
+    }
   }
   if (!html.includes('class="skip-link"')) failures.push(`${route}: skip link missing`);
   if (/([A-Z]:\\|file:\/\/)/.test(html)) failures.push(`${route}: contains a private machine path`);
@@ -55,6 +97,42 @@ for (const [route, html] of htmlByRoute) {
   }
   if (/href=["']#["']/.test(html)) failures.push(`${route}: contains an inactive placeholder link`);
   if (/\b(?:5\s*lpa|9\s*lpa|verizon|9393002266)\b/i.test(html)) failures.push(`${route}: contains prohibited private profile data`);
+}
+
+for (const endpoint of ['sitemap.xml', 'rss.xml', 'llms.txt']) {
+  const url = new URL(endpoint, dist);
+  try {
+    const info = await stat(url);
+    if (info.size < 40) failures.push(`${endpoint}: unexpectedly small output (${info.size} bytes)`);
+  } catch {
+    failures.push(`${endpoint}: missing build output`);
+  }
+}
+
+if (isPublicApproved) {
+  const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8').catch(() => '');
+  if (!sitemap.includes('<urlset') || !sitemap.includes('<lastmod>')) {
+    failures.push('sitemap.xml: missing urlset or lastmod');
+  }
+  for (const expectedPath of ['https://koushik-ambadi.github.io/', 'https://koushik-ambadi.github.io/work/testrx-retriever', 'https://koushik-ambadi.github.io/notes/evidence-boundaries']) {
+    if (!sitemap.includes(`<loc>${expectedPath}</loc>`)) {
+      failures.push(`sitemap.xml: missing <loc>${expectedPath}</loc>`);
+    }
+  }
+  if (sitemap.includes('404')) failures.push('sitemap.xml: must not include 404 route');
+
+  const rss = await readFile(new URL('rss.xml', dist), 'utf8').catch(() => '');
+  if (!rss.includes('<rss version="2.0"') || !rss.includes('<item>')) {
+    failures.push('rss.xml: missing RSS 2.0 channel or items');
+  }
+  if (!rss.includes('https://koushik-ambadi.github.io/notes/evidence-boundaries')) {
+    failures.push('rss.xml: missing expected note item');
+  }
+
+  const llms = await readFile(new URL('llms.txt', dist), 'utf8').catch(() => '');
+  if (!llms.includes('# Ambadi Koushik') || !llms.includes('https://koushik-ambadi.github.io/work/testrx-retriever')) {
+    failures.push('llms.txt: missing identity header or project citation links');
+  }
 }
 
 const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8');
